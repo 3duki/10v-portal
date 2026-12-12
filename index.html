@@ -2,25 +2,41 @@
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>10В Ангийн Портал</title>
 <link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;min-height:100vh;
   background:radial-gradient(circle at top,#31105f 0%,#09090b 65%);
-  color:#f4f4f5;display:flex;justify-content:center;padding:12px 12px 86px
+  color:#f4f4f5;display:flex;justify-content:center;padding:12px 12px 86px;transition:background .25s,color .25s
 }
+body.theme-light{
+  background:#f4f4f5;color:#111827
+}
+body.theme-light .topbar{border-bottom-color:#d4d4d8}
+body.theme-light .card,body.theme-light .list,body.theme-light .clock,body.theme-light .team,body.theme-light .chip,body.theme-light .opt,body.theme-light .pill-btn,body.theme-light .btn-dark,body.theme-light .tab{
+  background:#ffffff;color:#111827;border-color:#d4d4d8;box-shadow:0 4px 14px rgba(0,0,0,.05)
+}
+body.theme-light .card-title,body.theme-light .post-name,body.theme-light .meet-title,body.theme-light .qbox,body.theme-light .nav-btn.active{color:#111827}
+body.theme-light .muted,body.theme-light .post-time,body.theme-light .brand-sub,body.theme-light .nav-btn{color:#52525b}
+body.theme-light input,body.theme-light select{background:#f9fafb;color:#111827;border-color:#cbd5e1}
+body.theme-light .badge{background:#e4e4e7;color:#111827}
+body.theme-light .bottom-nav{background:rgba(255,255,255,.95);border-top-color:#d4d4d8}
+body.theme-dark-pure{background:#050505;color:#f4f4f5}
+body.theme-green{background:radial-gradient(circle at top,#064e3b 0%,#09090b 70%);color:#f4f4f5}
+
 .shell{width:100%;max-width:430px}
 .topbar{
   display:flex;justify-content:space-between;align-items:center;
-  padding:10px 4px 12px;border-bottom:1px solid #27272a
+  padding:8px 4px 12px;border-bottom:1px solid #27272a;gap:8px
 }
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
 .ig-ring{
   background:linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6);
-  padding:2.5px;border-radius:999px;display:inline-flex;cursor:pointer
+  padding:2.5px;border-radius:999px;display:inline-flex;cursor:pointer;flex-shrink:0
 }
 .ig-ring-inner{
   background:#09090b;border-radius:999px;padding:2px;display:flex;align-items:center;justify-content:center
@@ -28,55 +44,48 @@ body{
 .avatar{
   width:42px;height:42px;border-radius:999px;object-fit:cover;
   background:#18181b;display:flex;align-items:center;justify-content:center;
-  font-size:18px;font-weight:800;color:#fff;overflow:hidden;flex-shrink:0
+  font-size:17px;font-weight:800;color:#fff;overflow:hidden;flex-shrink:0
 }
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar-sm{width:30px;height:30px;font-size:13px}
-.avatar-lg{width:64px;height:64px;font-size:26px}
-.brand-title{font-size:17px;font-weight:800;letter-spacing:.2px}
-.brand-sub{font-size:11px;color:#a1a1aa}
+.avatar-lg{width:66px;height:66px;font-size:26px}
+.brand-title{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill-btn{
   background:#18181b;color:#f4f4f5;border:1px solid #27272a;
-  border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer
+  border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap
 }
 
-.stories{
-  display:flex;gap:11px;overflow-x:auto;padding:12px 2px;
-  scrollbar-width:none
-}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:11px 2px;scrollbar-width:none}
 .stories::-webkit-scrollbar{display:none}
-.story-item{
-  display:flex;flex-direction:column;align-items:center;gap:5px;
-  min-width:62px;cursor:pointer;text-align:center
-}
-.story-label{font-size:11px;color:#e4e4e7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px}
+.story-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:58px;cursor:pointer;text-align:center}
+.story-label{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64px}
 
 .card{
   background:#121216;border:1px solid #27272a;border-radius:16px;
-  padding:14px;margin-bottom:12px;box-shadow:0 10px 25px rgba(0,0,0,.35)
+  padding:14px;margin-bottom:12px;box-shadow:0 10px 25px rgba(0,0,0,.3)
 }
 .card-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
-.card-title{font-size:15px;font-weight:800;margin:0;color:#fafafa}
+.card-title{font-size:15px;font-weight:800;margin:0}
 .muted{font-size:12px;color:#a1a1aa}
 .hidden{display:none}
 
-.post-meta{display:flex;align-items:center;gap:9px}
-.post-name{font-size:13px;font-weight:700;color:#fff}
+.post-meta{display:flex;align-items:center;gap:9px;min-width:0}
+.post-name{font-size:13px;font-weight:700}
 .post-time{font-size:11px;color:#a1a1aa}
-.post-body{font-size:13px;line-height:1.45;color:#e4e4e7;margin:10px 0}
+.post-body{font-size:13px;line-height:1.45;margin:10px 0}
 .post-actions{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #27272a}
-.act-btn{
-  background:none;border:none;color:#e4e4e7;font-size:12px;font-weight:700;
-  cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 6px
-}
+.act-btn{background:none;border:none;color:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 6px}
 .act-btn.liked{color:#fb7185}
 
 .form-row{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
-input,select{
+input,select,textarea{
   flex:1;min-width:0;background:#18181b;color:#fff;
   border:1px solid #27272a;border-radius:10px;padding:9px 11px;font-size:13px;outline:none
 }
-input:focus,select:focus{border-color:#ec4899}
+body.theme-light textarea{background:#f9fafb;color:#111827;border-color:#cbd5e1}
+textarea{resize:vertical;min-height:64px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:#ec4899}
 .btn{
   width:100%;padding:10px 12px;border:none;border-radius:11px;
   font-size:13px;font-weight:800;cursor:pointer;margin-top:8px
@@ -85,16 +94,20 @@ input:focus,select:focus{border-color:#ec4899}
 .btn-dark{background:#18181b;color:#f4f4f5;border:1px solid #27272a}
 .btn-sm{width:auto;margin-top:0;padding:9px 12px}
 
-.clock{
-  background:#18181b;border:1px solid #27272a;border-radius:12px;
-  padding:10px;margin-bottom:10px;font-weight:700;font-size:13px;line-height:1.45;text-align:center
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.role-card{
+  border:1px solid #27272a;background:#18181b;border-radius:12px;padding:12px 8px;
+  text-align:center;cursor:pointer;font-weight:800;font-size:13px
 }
+body.theme-light .role-card{background:#f9fafb;border-color:#cbd5e1}
+.role-card.active{border-color:#ec4899;background:rgba(236,72,153,.16)}
+
 .meet-box{
-  background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(139,92,246,.18));
-  border:1px solid rgba(236,72,153,.4);border-radius:14px;padding:12px;margin-top:10px
+  background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(139,92,246,.2));
+  border:1px solid rgba(236,72,153,.45);border-radius:14px;padding:12px;margin-top:10px
 }
-.meet-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:4px}
-.meet-cd{font-size:15px;font-weight:800;color:#f9a8d4;line-height:1.4}
+.meet-title{font-size:14px;font-weight:800;margin-bottom:4px}
+.meet-cd{font-size:14px;font-weight:800;color:#f472b6;line-height:1.4}
 
 .tabs{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
 .tab{
@@ -106,7 +119,7 @@ input:focus,select:focus{border-color:#ec4899}
 .list{background:#18181b;border:1px solid #27272a;border-radius:12px;padding:6px 10px;margin-top:8px}
 .row{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding:8px 0;border-bottom:1px dashed #27272a;font-size:12px
+  padding:8px 0;border-bottom:1px dashed rgba(161,161,170,.25);font-size:12px
 }
 .row:last-child{border-bottom:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;max-height:140px;overflow-y:auto;margin-top:10px}
@@ -117,33 +130,24 @@ input:focus,select:focus{border-color:#ec4899}
 .team{background:#18181b;border:1px solid #27272a;border-radius:11px;padding:9px;margin-top:7px;font-size:12px}
 
 .qbox{
-  background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(236,72,153,.16));
+  background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(236,72,153,.15));
   border:1px solid rgba(236,72,153,.45);border-radius:14px;
-  padding:14px;font-size:15px;font-weight:800;color:#fff;margin:8px 0;text-align:center;line-height:1.45
+  padding:13px;font-size:14px;font-weight:800;margin:8px 0;text-align:center;line-height:1.45
 }
 .bomb-box{
-  background:radial-gradient(circle at center,rgba(239,68,68,.25),rgba(24,24,27,.95));
-  border:1px solid rgba(239,68,68,.55);border-radius:16px;padding:16px;text-align:center;margin:8px 0
+  background:radial-gradient(circle at center,rgba(239,68,68,.22),rgba(24,24,27,.92));
+  border:1px solid rgba(239,68,68,.55);border-radius:16px;padding:14px;text-align:center;margin:8px 0
 }
-.bomb-fuse{font-size:28px;font-weight:900;color:#fca5a5;margin:6px 0}
-.bomb-fuse.boom{color:#ef4444;transform:scale(1.06)}
+.bomb-fuse{font-size:26px;font-weight:900;color:#fca5a5;margin:6px 0}
+.bomb-fuse.boom{color:#ef4444}
 
-.badge{
-  background:#27272a;color:#fafafa;font-weight:800;
-  padding:4px 9px;border-radius:999px;font-size:11px;white-space:nowrap
-}
-.timer-badge{
-  background:rgba(236,72,153,.2);border:1px solid #ec4899;color:#fbcfe8;
-  font-weight:800;padding:4px 9px;border-radius:999px;font-size:11px;white-space:nowrap
-}
+.badge{background:#27272a;color:#fafafa;font-weight:800;padding:4px 9px;border-radius:999px;font-size:11px;white-space:nowrap}
+.timer-badge{background:rgba(236,72,153,.2);border:1px solid #ec4899;color:#fbcfe8;font-weight:800;padding:4px 9px;border-radius:999px;font-size:11px;white-space:nowrap}
 .timer-badge.urgent{background:rgba(239,68,68,.25);border-color:#ef4444;color:#fecaca}
-.bar-wrap{width:100%;height:7px;background:#18181b;border-radius:999px;overflow:hidden;margin-bottom:10px}
+.bar-wrap{width:100%;height:7px;background:#27272a;border-radius:999px;overflow:hidden;margin-bottom:10px}
 .bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);transition:width .2s linear}
 
-.mini{
-  border:none;border-radius:7px;padding:5px 8px;font-size:11px;
-  font-weight:800;cursor:pointer
-}
+.mini{border:none;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer}
 .plus{background:#14532d;color:#86efac}
 .minus{background:#451a03;color:#fcd34d}
 .del{background:#450a0a;color:#fca5a5}
@@ -151,28 +155,28 @@ input:focus,select:focus{border-color:#ec4899}
 .opt{
   width:100%;padding:11px;margin-top:8px;border:1px solid #27272a;
   border-radius:11px;background:#18181b;color:#fff;font-size:13px;
-  font-weight:700;cursor:pointer;text-align:left
+  font-weight:700;cursor:pointer;text-align:left;position:relative;overflow:hidden
 }
-.ok{background:#14532d;border-color:#22c55e;color:#bbf7d0}
-.no{background:#450a0a;border-color:#ef4444;color:#fecaca}
+.opt-bar{position:absolute;left:0;top:0;bottom:0;background:rgba(236,72,153,.22);z-index:0}
+.opt-txt{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
+.ok{background:#14532d!important;border-color:#22c55e!important;color:#bbf7d0!important}
+.no{background:#450a0a!important;border-color:#ef4444!important;color:#fecaca!important}
 
-.tap{
-  width:100%;height:145px;border-radius:14px;display:flex;
-  justify-content:center;align-items:center;font-size:17px;font-weight:800;
-  color:#fff;cursor:pointer;margin-top:10px;text-align:center;padding:12px
-}
+.tap{width:100%;height:135px;border-radius:14px;display:flex;justify-content:center;align-items:center;font-size:17px;font-weight:800;color:#fff;cursor:pointer;margin-top:10px;text-align:center;padding:12px}
+.clock{background:#18181b;border:1px solid #27272a;border-radius:12px;padding:10px;margin-bottom:10px;font-weight:700;font-size:13px;line-height:1.45;text-align:center}
 
+/* 4 ХЭСЭГТ ДООД НАВИГАЦ */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;
-  background:rgba(12,12,16,.94);backdrop-filter:blur(12px);
-  border-top:1px solid #27272a;display:flex;justify-content:space-around;
-  padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20
+  background:rgba(12,12,16,.96);backdrop-filter:blur(14px);
+  border-top:1px solid #27272a;display:grid;grid-template-columns:repeat(4,1fr);
+  padding:7px 4px calc(8px + env(safe-area-inset-bottom));z-index:20
 }
 .nav-btn{
   background:none;border:none;color:#a1a1aa;display:flex;flex-direction:column;
-  align-items:center;gap:3px;font-size:10px;font-weight:700;cursor:pointer;padding:4px 5px
+  align-items:center;gap:3px;font-size:11px;font-weight:800;cursor:pointer;padding:4px
 }
-.nav-btn span:first-child{font-size:17px}
+.nav-btn span:first-child{font-size:18px}
 .nav-btn.active{color:#fff}
 </style>
 </head>
@@ -185,79 +189,126 @@ input:focus,select:focus{border-color:#ec4899}
           <div class="avatar" id="topAv">10В</div>
         </div>
       </div>
-      <div>
-        <div class="brand-title">10В Портал</div>
-        <div class="brand-sub" id="topUser">Профайл тохируулаагүй</div>
+      <div style="min-width:0">
+        <div class="brand-title" id="topTitle">10В Портал</div>
+        <div class="brand-sub" id="topUser">Бүртгүүлээгүй</div>
       </div>
     </div>
-    <button class="pill-btn" onclick="go('profile')">✏️ Профайл</button>
+    <div style="display:flex;gap:6px">
+      <button class="pill-btn" onclick="go('gift')">🎁 Бэлэг</button>
+      <button class="pill-btn" onclick="go('register')">🔑 Бүртгэл</button>
+    </div>
   </div>
 
   <div class="stories">
-    <div class="story-item" onclick="go('feed')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#312e81">🏠</div></div></div>
-      <div class="story-label">Feed</div>
-    </div>
-    <div class="story-item" onclick="go('math')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#0f766e">🔢</div></div></div>
-      <div class="story-label">Бодолт</div>
-    </div>
-    <div class="story-item" onclick="go('bomb')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#991b1b">💣</div></div></div>
-      <div class="story-label">Бөмбөг</div>
-    </div>
-    <div class="story-item" onclick="go('aha')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#1e3a8a">🧠</div></div></div>
-      <div class="story-label">АХА МН</div>
-    </div>
-    <div class="story-item" onclick="go('hasuult')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#831843">📉</div></div></div>
-      <div class="story-label">Хасуулт</div>
-    </div>
-    <div class="story-item" onclick="go('meet')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#9d174d">⏳</div></div></div>
-      <div class="story-label">Уулзалт</div>
-    </div>
-    <div class="story-item" onclick="go('hw')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#14532d">📝</div></div></div>
-      <div class="story-label">Даалгавар</div>
-    </div>
-    <div class="story-item" onclick="go('sched')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#78350f">📅</div></div></div>
-      <div class="story-label">Хуваарь</div>
-    </div>
-    <div class="story-item" onclick="go('ref')">
-      <div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#4c1d95">⚡</div></div></div>
-      <div class="story-label">Рефлекс</div>
-    </div>
+    <div class="story-item" onclick="go('feed')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#312e81">🏠</div></div></div><div class="story-label">Feed</div></div>
+    <div class="story-item" onclick="go('math')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#0f766e">🔢</div></div></div><div class="story-label">Бодолт</div></div>
+    <div class="story-item" onclick="go('bomb')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#991b1b">💣</div></div></div><div class="story-label">Бөмбөг</div></div>
+    <div class="story-item" onclick="go('aha')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#1e3a8a">🧠</div></div></div><div class="story-label">АХА 5</div></div>
+    <div class="story-item" onclick="go('hamgiin')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#831843">👑</div></div></div><div class="story-label">Хамгийн</div></div>
+    <div class="story-item" onclick="go('leaders')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#78350f">🏆</div></div></div><div class="story-label">Амжилт</div></div>
+    <div class="story-item" onclick="go('gift')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#4c1d95">🎁</div></div></div><div class="story-label">Бэлэг</div></div>
+    <div class="story-item" onclick="go('sched')"><div class="ig-ring"><div class="ig-ring-inner"><div class="avatar" style="background:#14532d">📅</div></div></div><div class="story-label">Хуваарь</div></div>
   </div>
 
-  <!-- 1. FEED -->
-  <div id="feed">
-    <div class="meet-box" id="feedMeetCard" style="margin-top:0;margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="badge">⏳ Уулзалтын Цаг</span>
-        <button class="pill-btn" onclick="go('meet')">Тохируулах</button>
+  <!-- 0. ХАМГИЙН ЭХЛЭЭД БҮРТГҮҮЛЭХ ЦЭС (4 ОРОНТОЙ КОД + БАГШ / СУРАГЧ + ДЭВСГЭР ӨНГӨ) -->
+  <div id="register" class="hidden">
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="card-title">🔑 Ангид Бүртгүүлэх</h2>
+        <span class="badge">4 оронтой код</span>
       </div>
-      <div class="meet-title" id="feedMeetTitle" style="margin-top:6px">Уулзалтын цаг тохируулаагүй байна</div>
-      <div class="meet-cd" id="feedMeetCd">—</div>
+      <p class="muted" style="margin:0 0 8px">Эхлээд нэр, 4 оронтой код болон Багш / Сурагч сонголтоо хийнэ үү (Багшийн код: 1010)</p>
+
+      <input type="text" id="regNameInp" placeholder="Овог нэр (жишээ: Тэмүүлэн)" />
+      <div class="form-row">
+        <input type="password" id="regCodeInp" maxlength="4" inputmode="numeric" placeholder="4 оронтой код (жнь: 1010 эсвэл 1234)" />
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card active" id="roleStudent" onclick="pickRole('Сурагч')">🎒 Сурагч</div>
+        <div class="role-card" id="roleTeacher" onclick="pickRole('Ангийн багш')">👩‍🏫 Ангийн багш</div>
+      </div>
+
+      <div class="form-row">
+        <label class="btn btn-dark" style="margin-top:0;text-align:center;cursor:pointer">
+          📷 Зураг сонгох
+          <input type="file" id="regFileInp" accept="image/*" style="display:none" onchange="handlePhoto(event)" />
+        </label>
+        <button class="btn btn-dark btn-sm" onclick="clearPhoto()">Зураг арилгах</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+        <div class="avatar avatar-lg" id="regPreview">10В</div>
+        <div>
+          <div id="regPreviewName" style="font-weight:800">Нэр оруулаагүй</div>
+          <div class="muted" id="regPreviewRole">Сонголт: Сурагч</div>
+        </div>
+      </div>
+
+      <button class="btn btn-ig" onclick="completeRegister()">✅ Бүртгүүлж Орох</button>
+      <p id="regErr" style="color:#fca5a5;font-size:12px;font-weight:700;text-align:center;margin:8px 0 0"></p>
     </div>
 
     <div class="card">
       <div class="card-hd">
-        <h2 class="card-title">✨ Ангийн Пост Бичих</h2>
+        <h2 class="card-title">🎨 Дэвсгэр Өнгө Солих</h2>
+        <span class="badge">Background</span>
+      </div>
+      <div class="tabs">
+        <button class="tab" onclick="setTheme('theme-dark-pure',this)">Хар</button>
+        <button class="tab" onclick="setTheme('theme-light',this)">Цагаан</button>
+        <button class="tab active" onclick="setTheme('',this)">Нил ягаан</button>
+        <button class="tab" onclick="setTheme('theme-green',this)">Ногоон</button>
+      </div>
+
+      <div class="card-hd" style="margin-top:14px">
+        <h2 class="card-title">☁️ Бүх Утасны Онлайн Синк</h2>
+        <span class="badge" id="syncBadge">Офлайн</span>
+      </div>
+      <div class="form-row">
+        <input type="text" id="fbUrlInp" placeholder="Firebase Realtime DB URL..." />
+        <button class="btn btn-dark btn-sm" onclick="saveFbUrl()">Холбох</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. FEED + УУЛЗАЛТ ДЭЭР ХИЙХ ЗҮЙЛ + ПОСТ -->
+  <div id="feed">
+    <div class="meet-box" style="margin-top:0;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="badge">⏳ Уулзалт & Хийх Цаг</span>
+        <button class="pill-btn" onclick="toggleMeetEdit()">Засах</button>
+      </div>
+      <div class="meet-title" id="feedMeetTitle" style="margin-top:6px">Уулзалтын цаг тохируулаагүй</div>
+      <div class="meet-cd" id="feedMeetCd">—</div>
+      <div class="post-body" id="feedMeetPlan" style="margin:6px 0 0;font-size:12px">Уулзалт дээр хийх зүйл: —</div>
+
+      <div id="meetEditBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(236,72,153,.35)">
+        <input type="text" id="mTitleInp" placeholder="Уулзалтын нэр..." />
+        <div class="form-row">
+          <input type="date" id="mDateInp" />
+          <input type="time" id="mTimeInp" />
+        </div>
+        <textarea id="mPlanInp" style="margin-top:8px" placeholder="Уулзалт дээр хийх зүйлсээ бич (жнь: Тэмцээний төлөвлөгөө, ном солилцох)..."></textarea>
+        <button class="btn btn-ig" onclick="saveMeeting()">💾 Уулзалт Хадгалж Шинэчлэх</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="card-title">✨ Ангийн Пост</h2>
         <span class="badge">10В</span>
       </div>
       <div class="form-row">
-        <input type="text" id="postInp" placeholder="Ангийнхандаа юу хэлэх вэ? Зарлал, сэтгэгдэл..." />
+        <input type="text" id="postInp" placeholder="Ангийнхандаа пост бичих..." onkeydown="if(event.key==='Enter')addPost()" />
         <button class="btn btn-ig btn-sm" onclick="addPost()">Постлох</button>
       </div>
     </div>
     <div id="postFeed"></div>
   </div>
 
-  <!-- 2. ТООНЫ БОДОЛТ (1 - 10,000, НЭМЭХ АРГА / ХАСАХ / ҮРЖИХ / ХУВААХ) -->
-  <div id="math" class="hidden">
+  <!-- 2. ТОГЛООМ ХЭСЭГ (БОДОЛТ 1-10000 + БӨМБӨГ + АХА 5 АСУУЛТ) -->
+  <div id="games" class="hidden">
     <div class="card">
       <div class="card-hd">
         <h2 class="card-title">🔢 Тооны Бодолт (1–10,000)</h2>
@@ -270,148 +321,114 @@ input:focus,select:focus{border-color:#ec4899}
         <button class="tab" onclick="setMathMode('div',this)">÷ Хуваах</button>
       </div>
       <div class="qbox" id="mExpr">Бодлого...</div>
-      <div class="muted" id="mHint" style="text-align:center;margin-bottom:8px"></div>
+      <div class="muted" id="mHint" style="text-align:center;margin-bottom:6px"></div>
       <div class="form-row">
-        <input type="number" id="mAnsInp" placeholder="Хариугаа бич (1–10,000)..." onkeydown="if(event.key==='Enter')checkMath()" />
+        <input type="number" id="mAnsInp" placeholder="Хариу (1–10,000)..." onkeydown="if(event.key==='Enter')checkMath()" />
         <button class="btn btn-ig btn-sm" onclick="checkMath()">Шалгах</button>
       </div>
-      <p id="mFeedback" style="font-weight:800;text-align:center;margin:10px 0 0;min-height:18px"></p>
+      <p id="mFeedback" style="font-weight:800;text-align:center;margin:8px 0 0;min-height:18px"></p>
       <button class="btn btn-dark" onclick="genMath()">🔄 Өөр бодлого</button>
     </div>
-  </div>
 
-  <!-- 3. ДЭЛБЭРЭХ БӨМБӨГ (МОНГОЛ УЛСЫН СЭДЭВТЭЙ) -->
-  <div id="bomb" class="hidden">
     <div class="card">
       <div class="card-hd">
-        <h2 class="card-title">💣 Дэлбэрэх Бөмбөг • Монгол</h2>
+        <h2 class="card-title">💣 Дэлбэрэх Бөмбөг (Монгол + АХА сан)</h2>
         <span class="badge" id="bScore">0 оноо</span>
       </div>
       <div class="bomb-box">
-        <div class="muted">Гал асаж байна! Хурдан хариулаад шилжүүл</div>
         <div class="bomb-fuse" id="bTimer">💣 12с</div>
-        <div class="qbox" id="bPrompt">Эхлүүлэх товчийг дарна уу</div>
+        <div class="qbox" id="bPrompt">Бөмбөг асаахад бэлэн</div>
       </div>
       <div class="form-row">
-        <input type="text" id="bAnsInp" placeholder="Монгол хариугаа бич..." onkeydown="if(event.key==='Enter')defuseBomb()" />
+        <input type="text" id="bAnsInp" placeholder="Хариугаа бич..." onkeydown="if(event.key==='Enter')defuseBomb()" />
         <button class="btn btn-ig btn-sm" onclick="defuseBomb()">⚡ Шилжүүлэх</button>
       </div>
-      <p id="bMsg" style="font-weight:800;text-align:center;margin:10px 0 0;min-height:18px"></p>
+      <p id="bMsg" style="font-weight:800;text-align:center;margin:8px 0 0;min-height:18px"></p>
       <button class="btn btn-dark" onclick="startBombRound()">🔥 Шинэ бөмбөг асаах</button>
     </div>
-  </div>
 
-  <!-- 4. АХА МОНГОЛ УЛС (ӨДӨРТ 7 АСУУЛТ, 15 СЕК, ЧАНСАА) -->
-  <div id="aha" class="hidden">
     <div class="card">
       <div class="card-hd">
-        <h2 class="card-title">🧠 АХА • Монгол Улс (7 асуулт)</h2>
-        <div style="display:flex;gap:6px;align-items:center">
+        <h2 class="card-title">🧠 Өдөрт 5 Асуулт • АХА (15с)</h2>
+        <div style="display:flex;gap:6px">
           <span class="timer-badge" id="qTimer">15с</span>
-          <span class="badge" id="qp">1 / 7</span>
+          <span class="badge" id="qp">1 / 5</span>
         </div>
       </div>
       <div class="bar-wrap"><div class="bar-fill" id="qBar"></div></div>
-      <h3 id="qt" style="font-size:15px;margin:8px 0"></h3>
+      <h3 id="qt" style="font-size:14px;margin:6px 0"></h3>
       <div id="qo"></div>
-      <p id="qs" style="font-weight:800;color:#f472b6;text-align:center;margin:10px 0 0"></p>
-      <button class="btn btn-dark hidden" id="qRestartBtn" onclick="startDailyAha()">🔄 Дахин тоглох (15с / асуулт)</button>
+      <p id="qs" style="font-weight:800;color:#ec4899;text-align:center;margin:8px 0 0"></p>
+      <button class="btn btn-dark hidden" id="qRestartBtn" onclick="startDailyAha()">🔄 Дахин эхлүүлэх</button>
+    </div>
+  </div>
+
+  <!-- 3. ХАМГИЙН ХАМГИЙН (100 АСУУЛТ + ХЭН ХАМГИЙН ОЛОН САНАЛ АВСАН & ЮУН ДЭЭР) -->
+  <div id="hamgiin" class="hidden">
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="card-title">👑 Хамгийн Хамгийн (100 асуулт)</h2>
+        <span class="badge" id="hmIdxBadge">1 / 100</span>
+      </div>
+      <div class="qbox" id="hmQuestion">Асуулт...</div>
+      <div class="form-row">
+        <button class="btn btn-dark" style="margin-top:0" onclick="prevHamgiin()">⬅ Өмнөх</button>
+        <button class="btn btn-dark" style="margin-top:0" onclick="rndHamgiin()">🎲 Санамсаргүй</button>
+        <button class="btn btn-dark" style="margin-top:0" onclick="nextHamgiin()">Дараагийн ➡</button>
+      </div>
+
+      <div class="form-row">
+        <input type="text" id="hmPersonInp" placeholder="Хэн бэ? Нэр бичээд санал өг..." onkeydown="if(event.key==='Enter')voteHamgiin()" />
+        <button class="btn btn-ig btn-sm" onclick="voteHamgiin()">+ Санал</button>
+      </div>
+      <div class="list" id="hmCurrentList"></div>
     </div>
 
     <div class="card">
       <div class="card-hd">
-        <h2 class="card-title">🏆 АХА Онооны Чансаа</h2>
+        <h2 class="card-title">📊 Хэн Хамгийн Олон Санал Авсан Бэ?</h2>
+        <span class="badge">Дэлгэрэнгүй</span>
+      </div>
+      <div class="list" id="hmSummaryList"></div>
+    </div>
+  </div>
+
+  <!-- 4. АМЖИЛТЫН ХҮСНЭГТ & БЭЛЭГ & ХУВААРЬ (АВТОМАТ ЭРЭМБЭТЭЙ) -->
+  <div id="leaders" class="hidden">
+    <div class="card">
+      <div class="card-hd">
+        <h2 class="card-title">🏆 Амжилтын Хүснэгт</h2>
         <span class="badge" id="myTotalPts">Миний оноо: 0</span>
+      </div>
+      <div class="form-row">
+        <input type="text" id="ptKidInp" placeholder="Сурагчийн нэр..." onkeydown="if(event.key==='Enter')addAutoKid()" />
+        <button class="btn btn-ig btn-sm" onclick="addAutoKid()">+ Нэмэх</button>
       </div>
       <div class="list" id="rankList"></div>
     </div>
-  </div>
 
-  <!-- 5. ХАСУУЛТ -->
-  <div id="hasuult" class="hidden">
     <div class="card">
       <div class="card-hd">
-        <h2 class="card-title">📉 Хасуулт</h2>
-        <span class="badge">Тусдаа хэсэг</span>
+        <h2 class="card-title">🎁 Нэгэндээ Бэлэг (Gift) Илгээх</h2>
+        <span class="badge">10В Gift</span>
       </div>
-      <p class="muted" style="margin:0 0 8px">Нэр эсвэл хариулт бичиж оруулаад (+1 / −1) тоолж хасуулъя</p>
-      <div class="qbox" id="hQuestion">Асуулт...</div>
-      <button class="btn btn-dark" onclick="nextHasuultQ()">🔄 Дараагийн асуулт</button>
       <div class="form-row">
-        <input type="text" id="hNameInp" placeholder="Нэр эсвэл хариулт бичих..." />
-        <button class="btn btn-ig btn-sm" onclick="addHasuultItem()">+ Нэмэх</button>
+        <select id="giftToSel"></select>
+        <select id="giftItemSel">
+          <option value="🎁 Бэлгийн хайрцаг">🎁 Бэлгийн хайрцаг</option>
+          <option value="🏆 Алтан цом">🏆 Алтан цом</option>
+          <option value="🍫 Амтат шоколад">🍫 Амтат шоколад</option>
+          <option value="📚 Шинэ ном">📚 Шинэ ном</option>
+          <option value="⚡ Супер хурд">⚡ Супер хурд</option>
+        </select>
+        <button class="btn btn-ig btn-sm" onclick="sendGift()">Илгээх</button>
       </div>
-      <div class="list" id="hList"></div>
+      <div class="list" id="giftList"></div>
     </div>
-  </div>
 
-  <!-- 6. УУЛЗАЛТЫН ЦАГ ТООЛУУР -->
-  <div id="meet" class="hidden">
     <div class="card">
       <div class="card-hd">
-        <h2 class="card-title">⏳ Уулзалтын Цаг Тоолуур</h2>
-        <span class="badge">Countdown</span>
-      </div>
-      <p class="muted" style="margin:0 0 8px">Хэнтэй, хэзээ уулзах цагаа бичээд үлдсэн хугацааг тоолъё</p>
-      <input type="text" id="mTitleInp" placeholder="Уулзалтын нэр (жишээ: Тэмүүлэнтэй уулзах)" />
-      <div class="form-row">
-        <input type="date" id="mDateInp" />
-        <input type="time" id="mTimeInp" />
-      </div>
-      <button class="btn btn-ig" onclick="saveMeeting()">💾 Цаг Хадгалж Эхлүүлэх</button>
-      <div class="meet-box">
-        <div class="meet-title" id="mDispTitle">Уулзалтын цаг тохируулаагүй байна</div>
-        <div class="meet-cd" id="mDispCd">—</div>
-      </div>
-      <button class="btn btn-dark" onclick="clearMeeting()">🗑 Уулзалтын цаг цэвэрлэх</button>
-    </div>
-  </div>
-
-  <!-- 7. ПРОФАЙЛ -->
-  <div id="profile" class="hidden">
-    <div class="card" style="text-align:center">
-      <div style="display:flex;justify-content:center;margin-bottom:10px">
-        <div class="ig-ring">
-          <div class="ig-ring-inner">
-            <div class="avatar avatar-lg" id="profPreview">10В</div>
-          </div>
-        </div>
-      </div>
-      <h2 class="card-title" id="profNameDisp">Сурагчийн Профайл</h2>
-      <p class="muted" style="margin:4px 0 12px">Нэр болон утсаасаа профайл зураг сонгож хадгална</p>
-      <input type="text" id="profNameInp" placeholder="Чиний нэр (жишээ: Тэмүүлэн)" />
-      <div class="form-row">
-        <label class="btn btn-dark" style="margin-top:0;text-align:center;cursor:pointer">
-          📷 Утаснаас зураг сонгох
-          <input type="file" id="profFileInp" accept="image/*" style="display:none" onchange="handlePhoto(event)" />
-        </label>
-        <button class="btn btn-dark btn-sm" onclick="clearPhoto()">Зураг арилгах</button>
-      </div>
-      <button class="btn btn-ig" onclick="saveProfile()">💾 Профайл Хадгалах</button>
-    </div>
-  </div>
-
-  <!-- 8. ГЭРИЙН ДААЛГАВАР -->
-  <div id="hw" class="hidden">
-    <div class="card">
-      <div class="card-hd">
-        <h2 class="card-title">📝 Гэрийн Даалгавар</h2>
-        <span class="badge">Ангийн самбар</span>
-      </div>
-      <div class="form-row">
-        <input type="text" id="hs" placeholder="Хичээл..." style="max-width:115px" />
-        <input type="text" id="ht" placeholder="Даалгавраа бич..." />
-        <button class="btn btn-ig btn-sm" onclick="addHw()">+ Нэмэх</button>
-      </div>
-      <div class="list" id="hl"></div>
-    </div>
-  </div>
-
-  <!-- 9. ХУВААРЬ, ТООЛУУР, БҮРТГЭЛ & БАГ -->
-  <div id="sched" class="hidden">
-    <div class="card">
-      <div class="card-hd">
-        <h2 class="card-title">📅 Хуваарь & Тоолуур</h2>
+        <h2 class="card-title">📅 Хичээлийн Хуваарь</h2>
         <span class="badge">10В</span>
       </div>
       <div class="clock" id="clk">🕒 Тоолуур...</div>
@@ -423,62 +440,37 @@ input:focus,select:focus{border-color:#ec4899}
         <button class="tab" onclick="day(4,this)">Баа</button>
       </div>
       <div class="list" id="sl"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-hd">
-        <h2 class="card-title" id="st">👥 Бүртгүүлсэн сурагчид (0)</h2>
-      </div>
-      <div class="form-row">
-        <input type="text" id="nm" placeholder="Сурагчийн нэр..." />
-        <button class="btn btn-ig btn-sm" onclick="addKid()">+ Бүртгэх</button>
-      </div>
-      <div class="chips" id="sg"></div>
-      <button class="btn btn-ig" onclick="rnd()">🎲 Санамсаргүй сурагч</button>
-      <div id="pk" style="margin-top:8px;font-weight:800;font-size:13px;color:#86efac;text-align:center"></div>
       <div class="form-row">
         <select id="tc">
-          <option value="2">2 баг болгох</option>
-          <option value="3">3 баг болгох</option>
-          <option value="4">4 баг болгох</option>
+          <option value="2">2 баг</option>
+          <option value="3">3 баг</option>
+          <option value="4">4 баг</option>
         </select>
         <button class="btn btn-dark btn-sm" onclick="mkTeams()">⚔️ Баг хуваах</button>
       </div>
       <div id="tmOut"></div>
     </div>
   </div>
-
-  <!-- 10. РЕФЛЕКС -->
-  <div id="ref" class="hidden">
-    <div class="card" style="text-align:center">
-      <h2 class="card-title">⚡ Рефлекс Шалгах</h2>
-      <p class="muted" style="margin:4px 0 0">Ногоон болонгуут яаралтай дар!</p>
-      <div id="tb" class="tap" style="background:#4f46e5" onclick="tap()">Эхлүүлэх бол дар 👆</div>
-      <p id="rr" style="font-weight:800;margin-top:10px"></p>
-    </div>
-  </div>
 </div>
 
+<!-- ДООД НАВИГАЦ ЯГ 4 ХЭСЭГ -->
 <div class="bottom-nav">
   <button class="nav-btn active" id="nav-feed" onclick="go('feed')"><span>🏠</span><span>Feed</span></button>
-  <button class="nav-btn" id="nav-math" onclick="go('math')"><span>🔢</span><span>Бодолт</span></button>
-  <button class="nav-btn" id="nav-bomb" onclick="go('bomb')"><span>💣</span><span>Бөмбөг</span></button>
-  <button class="nav-btn" id="nav-aha" onclick="go('aha')"><span>🧠</span><span>АХА</span></button>
-  <button class="nav-btn" id="nav-hasuult" onclick="go('hasuult')"><span>📉</span><span>Хасуулт</span></button>
-  <button class="nav-btn" id="nav-sched" onclick="go('sched')"><span>📅</span><span>Хуваарь</span></button>
+  <button class="nav-btn" id="nav-games" onclick="go('games')"><span>🎮</span><span>Тоглоом</span></button>
+  <button class="nav-btn" id="nav-hamgiin" onclick="go('hamgiin')"><span>👑</span><span>Хамгийн</span></button>
+  <button class="nav-btn" id="nav-leaders" onclick="go('leaders')"><span>🏆</span><span>Амжилт</span></button>
 </div>
 
 <script>
-var tm=null,ci=null,mcTimer=null,qInt=null,bombInt=null;
-var rs="idle",st0=0,qi=0,sc=0,runPts=0,timeLeft=15,qLocked=false,dq=[],hi=0,tempPhoto="";
+var TEACHER_CODE="1010";
+var ci=null,mcTimer=null,qInt=null,bombInt=null;
+var qi=0,sc=0,runPts=0,timeLeft=15,qLocked=false,dq=[];
+var hi=0,tempPhoto="",pickedRole="Сурагч";
 var mathMode="add",mathAns=0,mathPts=0;
 var bombSec=12,bombPts=0,bombCur=null,bombActive=false;
-var pages=["feed","math","bomb","aha","hasuult","meet","profile","hw","sched","ref"];
+var pages=["register","feed","games","hamgiin","leaders"];
 
-var slots=[
-  ["08:00","08:40"],["08:45","09:25"],["09:30","10:10"],
-  ["10:15","10:55"],["11:00","11:40"],["11:45","12:25"],["12:30","13:10"]
-];
+var slots=[["08:00","08:40"],["08:45","09:25"],["09:30","10:10"],["10:15","10:55"],["11:00","11:40"],["11:45","12:25"],["12:30","13:10"]];
 var sch=[
   ["Нийгэм","Физик","Физик","Математик","Математик","Англи хэл","Англи хэл"],
   ["Биеийн тамир","Уран зохиол","Газар зүй","Газар зүй","Түүх","Англи хэл","Мэдээлэл зүй/Т"],
@@ -487,36 +479,7 @@ var sch=[
   ["Биологи","Биологи","Хими","Хими","Нийгэм","Дизайн/Т","Дизайн/Т"]
 ];
 
-var hasuultQuestions=[
-  "Хасуулт: Хэн хамгийн их хоцордог вэ? 🏃",
-  "Хасуулт: Хэн хамгийн их унтдаг вэ? 😴",
-  "Хасуулт: Хэн хамгийн их утас оролддог вэ? 📱",
-  "Хасуулт: Хэн хамгийн хөгжилтэй нь вэ? 😂",
-  "Хасуулт: Хэн хамгийн их юм иддэг вэ? 🍔",
-  "Хасуулт: Хэн хамгийн сайн зөвлөгөө өгдөг вэ? 🧠",
-  "Хасуулт: Хэн хамгийн цэвэрч нямбай вэ? ✨",
-  "Хасуулт: Хэн хамгийн их асуулт асуудаг вэ? 🙋"
-];
-
-var bombBank=[
-  {q:"Монгол улсын нийслэл хот?",ans:["улаанбаатар","уб"]},
-  {q:"Монгол улсын хамгийн гүн нуур?",ans:["хөвсгөл","хөвсгөл нуур"]},
-  {q:"Монгол улсын хамгийн том газар нутагтай аймаг?",ans:["өмнөговь"]},
-  {q:"Монгол улсын хамгийн жижиг аймаг?",ans:["говисүмбэр"]},
-  {q:"Монгол улсын төв цэг аль аймагт байдаг вэ?",ans:["өвөрхангай"]},
-  {q:"Орхон аймгийн төв хот?",ans:["эрдэнэт"]},
-  {q:"Дархан-Уул аймгийн төв хот?",ans:["дархан"]},
-  {q:"Монголын хамгийн өндөр уул (оргил)?",ans:["хүйтэн","хүйтэн оргил","найрамдал"]},
-  {q:"Монгол үндэсний их баяр наадам хэдэн сард болдог вэ?",ans:["7","7-р сар","долдугаар сар"]},
-  {q:"Монгол гэрийн гол баганыг юу гэдэг вэ?",ans:["багана"]},
-  {q:"Монгол үндэсний хөгжмийн зэмсэг (2 чавхдаст)?",ans:["морин хуур"]},
-  {q:"Цагаан сарын мэндчилгээний үг?",ans:["амар байна уу"]},
-  {q:"Монгол бичгээр хэдэн эгшиг байдаг вэ? (богино эгшиг)",ans:["7","долоо"]},
-  {q:"Архангай аймгийн төв?",ans:["цэцэрлэг"]},
-  {q:"Өмнөговь аймгийн төв?",ans:["даланзадгад"]}
-];
-
-var qs=[
+var ahaBank=[
   ["Монгол улс хэдэн аймагтай вэ?","21","18","22",0],
   ["Монгол улсын нийслэл хотыг 1924 оноос өмнө юу гэж нэрлэж байсан бэ?","Нийслэл хүрээ","Хархорин","Баянгол",0],
   ["Монгол улсын хамгийн том нуур аль нь вэ?","Увс нуур","Хөвсгөл нуур","Буйр нуур",0],
@@ -525,60 +488,93 @@ var qs=[
   ["Монгол улсын хамгийн өндөр уулын оргил?","Хүйтэн оргил","Богд хан уул","Отгонтэнгэр",0],
   ["Монгол улсын төрийн далбааны үндсэн өнгөнүүд?","Улаан, хөх, шар","Цэнхэр, цагаан, улаан","Ногоон, шар, улаан",0],
   ["Монгол үндэсний бөхийн барилдаанд хэдэн бөх зодоглодог вэ?","512 ба 1024","256 ба 512","128 ба 256",0],
-  ["Монгол гэрийн модон эдлэлд аль нь орохгүй вэ?","Бүрээс","Тооно","Унь",0],
   ["Монгол бичгийг хэддүгээр зуунд зохиосон гэж үздэг вэ?","XIII зуун","XV зуун","XVII зуун",0],
   ["Соёмбо үсгийг хэн зохиосон бэ?","Өндөр гэгээн Занабазар","Данзанравжаа","Б.Ринчен",0],
   ["Монголын нууц товчоо хэдэн бүлэгтэй вэ?","12 бүлэг","10 бүлэг","15 бүлэг",0],
-  ["Чингис хааны төрсөн нутаг (одоогийн аймгаар)?","Хэнтий","Төв","Сэлэнгэ",0],
+  ["Чингис хааны төрсөн аймаг?","Хэнтий","Төв","Сэлэнгэ",0],
   ["Хархорин хот аль аймгийн нутагт оршдог вэ?","Өвөрхангай","Архангай","Булган",0],
-  ["Монголын хамгийн олон хүн амтай аймаг аль нь вэ?","Төв","Хөвсгөл","Дархан-Уул",0],
   ["Монгол улсын мөнгөн тэмдэгт?","Төгрөг","Юань","Рубль",0],
-  ["Төгрөгийг хэдэн мөнгөнд хуваадаг вэ?","100 мөнгө","10 мөнгө","1000 мөнгө",0],
   ["Монгол улсын Үндсэн хууль хэдэн бүлэгтэй вэ?","6 бүлэг","5 бүлэг","8 бүлэг",0],
-  ["Алтангадас од хэдэн хошуутай вэ?","5 хошуу","6 хошуу","4 хошуу",0],
-  ["Монгол улсын хамгийн зүүн захын цэг аль аймагт байдаг вэ?","Дорнод","Сүхбаатар","Хэнтий",0],
-  ["Монгол улсын хамгийн баруун захын цэг аль аймагт байдаг вэ?","Баян-Өлгий","Ховд","Увс",0],
-  ["Монгол улсын хамгийн өмнөд захын цэг аль аймагт байдаг вэ?","Өмнөговь","Дорноговь","Баянхонгор",0],
-  ["Монгол улсын хамгийн хойд захын цэг аль аймагт байдаг вэ?","Хөвсгөл","Сэлэнгэ","Булган",0],
+  ["Монгол улсын хамгийн зүүн захын аймаг?","Дорнод","Сүхбаатар","Хэнтий",0],
+  ["Монгол улсын хамгийн баруун захын аймаг?","Баян-Өлгий","Ховд","Увс",0],
+  ["Монгол улсын хамгийн өмнөд захын аймаг?","Өмнөговь","Дорноговь","Баянхонгор",0],
+  ["Монгол улсын хамгийн хойд захын аймаг?","Хөвсгөл","Сэлэнгэ","Булган",0],
   ["Монгол уламжлалт таван хошуу малд аль нь орохгүй вэ?","Гахай","Тэмээ","Ямаа",0],
-  ["Адуу, үхэр, тэмээг нийтэд нь юу гэж нэрлэдэг вэ?","Бод мал","Бог мал","Сүрэг",0],
-  ["Хонь, ямааг нийтэд нь юу гэж нэрлэдэг вэ?","Бог мал","Бод мал","Адуу",0],
+  ["Адуу, үхэр, тэмээг нийтэд нь юу гэдэг вэ?","Бод мал","Бог мал","Сүрэг",0],
+  ["Хонь, ямааг нийтэд нь юу гэдэг вэ?","Бог мал","Бод мал","Адуу",0],
   ["Тэмээний төл?","Ботго","Тугал","Хурга",0],
   ["Адууны төл?","Унага","Ботго","Ишиг",0],
-  ["Үхрийн төл?","Тугал","Хурга","Бүжин",0],
-  ["Ямааны төл?","Ишиг","Хурга","Ботго",0],
-  ["Хонины төл?","Хурга","Ишиг","Торой",0],
-  ["Монгол үндэсний идээний цагаан идээнд аль нь орохгүй вэ?","Хорхог","Ааруул","Ээзгий",0],
-  ["Монголчуудын уламжлалт баяр Цагаан сар ямар улиралд болдог вэ?","Хаврын эхэн сар","Намрын сүүл сар","Зуны дунд сар",0],
   ["Монгол үндэсний эрийн гурван наадамд аль нь багтахгүй вэ?","Шатар","Бөх","Сур харваа",0],
-  ["Эртний Монголын түүхэнд гардаг 'Бөртэ чоно'-ын гэргий хэн бэ?","Гуа марал","Өэлүн","Алунгоо",0],
-  ["МНТ-д гардаг 'Алунгоо' эхийн хэдэн хүү төрсөн бэ?","5 хүү","3 хүү","4 хүү",0],
-  ["Монгол бичгийн зурлага хэд байдаг вэ?","8 зурлага","6 зурлага","10 зурлага",0],
-  ["Монгол кирилл цагаан толгой хэдэн үсэгтэй вэ?","35 үсэг","32 үсэг","36 үсэг",0],
-  ["Монгол хэлний урт эгшиг хэд байдаг вэ?","7","5","6",0],
-  ["Монгол хэлний хос эгшиг хэд байдаг вэ?","4","5","7",0],
-  ["Монголын уран зохиолын сонгодог бүтээл 'Цогт тайж' киног хэн бүтээсэн бэ?","Төрийн шагналт уран бүтээлчид (1945)","Л.Түдэв","Ц.Дамдинсүрэн",0],
-  ["'Миний нутаг' шүлгийн зохиогч хэн бэ?","Д.Нацагдорж","Б.Явуухулан","Ц.Дамдинсүрэн",0],
-  ["'Тунгалаг тамир' романы зохиогч хэн бэ?","Ч.Лодойдамба","Б.Ринчен","Д.Намдаг",0],
-  ["Монголын анхны уран сайхны кино ямар нэртэй вэ?","Монгол хүү","Сүхбаатар","Хил дээр",0],
+  ["'Миний нутаг' шүлгийн зохиогч?","Д.Нацагдорж","Б.Явуухулан","Ц.Дамдинсүрэн",0],
+  ["'Тунгалаг тамир' романы зохиогч?","Ч.Лодойдамба","Б.Ринчен","Д.Намдаг",0],
   ["Говийн бүсэд ургадаг бутлаг мод?","Заг","Хуш","Шинэс",0],
-  ["Хангайн бүсийн ой модны гол моддын нэг?","Шинэс / Хуш","Заг","Саксаул",0],
-  ["Монгол улс хэдэн зэргэлдээ улстай хиллэдэг вэ?","2 (ОХУ, БНХАУ)","3","1",0],
-  ["Монгол улсын нийт хүн ам ойролцоогоор хэдэн сая орчим бэ?","3.4–3.6 сая","1.5 сая","8 сая",0],
-  ["Монгол улсын төрийн дууллын үгийг хэн бичсэн бэ?","Ц.Дамдинсүрэн","Д.Нацагдорж","Б.Явуухулан",0],
-  ["Монгол улсын төрийн дууллын аяыг хэн зохиосон бэ?","Б.Дамдинсүрэн, Л.Мөрдорж","М.Дугаржав","С.Гончигсумлаа",0]
+  ["Хангайн бүсийн гол моддын нэг?","Шинэс / Хуш","Заг","Саксаул",0],
+  ["Монгол улс хэдэн улстай хиллэдэг вэ?","2 (ОХУ, БНХАУ)","3","1",0]
 ];
 
-var me={name:"",photo:""};
-var kids=[],hws=[],posts=[],hData={},scores={};
-var meeting={title:"",target:""};
-try{me=JSON.parse(localStorage.getItem("10v_me"))||{name:"",photo:""};}catch(e){}
-try{kids=JSON.parse(localStorage.getItem("10v_kids"))||[];}catch(e){}
-try{hws=JSON.parse(localStorage.getItem("10v_hws"))||[];}catch(e){}
-try{posts=JSON.parse(localStorage.getItem("10v_posts"))||[];}catch(e){}
-try{hData=JSON.parse(localStorage.getItem("10v_hasuult"))||{};}catch(e){}
-try{scores=JSON.parse(localStorage.getItem("10v_scores"))||{};}catch(e){}
-try{meeting=JSON.parse(localStorage.getItem("10v_meeting"))||{title:"",target:""};}catch(e){}
+var bombBank=[
+  {q:"Монгол улсын нийслэл хот?",ans:["улаанбаатар","уб"]},
+  {q:"Монгол улсын хамгийн гүн нуур?",ans:["хөвсгөл","хөвсгөл нуур"]},
+  {q:"Монгол улсын хамгийн том нуур?",ans:["увс","увс нуур"]},
+  {q:"Монгол улсын хамгийн том газар нутагтай аймаг?",ans:["өмнөговь"]},
+  {q:"Монгол улсын хамгийн жижиг аймаг?",ans:["говисүмбэр"]},
+  {q:"Монгол улсын төв цэг аль аймагт байдаг вэ?",ans:["өвөрхангай"]},
+  {q:"Орхон аймгийн төв хот?",ans:["эрдэнэт"]},
+  {q:"Дархан-Уул аймгийн төв хот?",ans:["дархан"]},
+  {q:"Монгол үндэсний их баяр наадам хэдэн сард болдог вэ?",ans:["7","7-р сар","долдугаар сар"]},
+  {q:"Монгол гэрийн гол баганыг юу гэдэг вэ?",ans:["багана"]},
+  {q:"Монгол үндэсний хөгжмийн зэмсэг (2 чавхдаст)?",ans:["морин хуур"]},
+  {q:"Архангай аймгийн төв?",ans:["цэцэрлэг"]},
+  {q:"Өмнөговь аймгийн төв?",ans:["даланзадгад"]},
+  {q:"Чингис хааны төрсөн аймаг?",ans:["хэнтий"]},
+  {q:"Эртний нийслэл Хархорин аль аймгийнх вэ?",ans:["өвөрхангай"]},
+  {q:"Монгол улсын мөнгөн тэмдэгт?",ans:["төгрөг"]},
+  {q:"Хөвсгөл аймгийн төв?",ans:["мөрөн"]},
+  {q:"Баян-Өлгий аймгийн төв?",ans:["өлгий"]},
+  {q:"Увс аймгийн төв?",ans:["улаангом"]},
+  {q:"Дорнод аймгийн төв?",ans:["чойбалсан"]}
+];
+
+/* 100 ШИРХЭГ "ХАМГИЙН..." АСУУЛТ */
+var hamgiinQuestions=[
+  "Хамгийн хөгжилтэй сурагч хэн бэ?",
+  "Хамгийн их хоцордог хүн хэн бэ?",
+  "Хамгийн хурдан боддог хүн хэн бэ?",
+  "Хамгийн сайн зөвлөгөө өгдөг хүн хэн бэ?",
+  "Хамгийн их унтдаг хүн хэн бэ?",
+  "Хамгийн найрсаг хүн хэн бэ?",
+  "Хамгийн цэвэрч нямбай хүн хэн бэ?",
+  "Хамгийн бүтээлч санаатай хүн хэн бэ?",
+  "Хамгийн их юм иддэг хүн хэн бэ?",
+  "Хамгийн их инээдэг хүн хэн бэ?"
+];
+var hamgiinTopics=[
+  "математикийн хичээлд","түүхийн мэдлэгтээ","газар зүйдээ","уран зохиолд","хэл бичигтээ","англи хэлэндээ","физик, химидээ","биологийн мэдлэгтээ","мэдээлэл зүйд","урлаг, спортод",
+  "багийн ажиллагаанд","тусламж үзүүлэхдээ","шинэ зүйл сурахдаа","тоглоом тоглохдоо","эерэг уур амьсгал түгээхдээ","цаг барихдаа","тэмдэглэл хөтлөхдээ","асуулт асуухдаа","зохион байгуулалтад","урам зориг өгөхдээ"
+];
+var hamgiinAdjs=[
+  "Хамгийн хурдтай","Хамгийн ухаалаг","Хамгийн тууштай","Хамгийн сэргэлэн","Хамгийн найдвартай","Хамгийн өглөгч","Хамгийн хөдөлмөрч","Хамгийн эрч хүчтэй","Хамгийн дэг журамтай","Хамгийн эелдэг"
+];
+for(var k=0;hamgiinQuestions.length<100;k++){
+  var adj=hamgiinAdjs[k%hamgiinAdjs.length];
+  var top=hamgiinTopics[Math.floor(k/hamgiinAdjs.length)%hamgiinTopics.length];
+  hamgiinQuestions.push(adj+" хүн ("+top+") хэн бэ?");
+}
+hamgiinQuestions=hamgiinQuestions.slice(0,100);
+
+var me={name:"",role:"Сурагч",code:"",photo:"",theme:""};
+var kids=[],posts=[],scores={},gifts=[],hmVotes={};
+var meeting={title:"",target:"",plan:""};
+var fbUrl="";
+
+try{me=JSON.parse(localStorage.getItem("10v_me_v2"))||{name:"",role:"Сурагч",code:"",photo:"",theme:""};}catch(e){}
+try{kids=JSON.parse(localStorage.getItem("10v_kids_v2"))||[];}catch(e){}
+try{posts=JSON.parse(localStorage.getItem("10v_posts_v2"))||[];}catch(e){}
+try{scores=JSON.parse(localStorage.getItem("10v_scores_v2"))||{};}catch(e){}
+try{gifts=JSON.parse(localStorage.getItem("10v_gifts_v2"))||[];}catch(e){}
+try{hmVotes=JSON.parse(localStorage.getItem("10v_hm_v2"))||{};}catch(e){}
+try{meeting=JSON.parse(localStorage.getItem("10v_meet_v2"))||{title:"",target:"",plan:""};}catch(e){}
+try{fbUrl=localStorage.getItem("10v_fb_v2")||"";}catch(e){}
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function avHtml(name,photo,cls){
@@ -588,14 +584,55 @@ function avHtml(name,photo,cls){
   return'<div class="'+c+'">'+esc(ch)+'</div>';
 }
 
-function syncProfileUI(){
-  document.getElementById("topAv").outerHTML=avHtml(me.name,me.photo,"").replace('class="avatar "','id="topAv" class="avatar "');
-  document.getElementById("topUser").textContent=me.name?("@"+me.name):"Профайл тохируулаагүй";
-  document.getElementById("profPreview").outerHTML=avHtml(me.name,tempPhoto||me.photo,"avatar-lg").replace('class="avatar avatar-lg"','id="profPreview" class="avatar avatar-lg"');
-  document.getElementById("profNameDisp").textContent=me.name||"Сурагчийн Профайл";
-  renderRank();
+/* THEME / BACKGROUND */
+function applyTheme(th){
+  document.body.classList.remove("theme-light","theme-dark-pure","theme-green");
+  if(th)document.body.classList.add(th);
+}
+function setTheme(th,el){
+  me.theme=th;
+  try{localStorage.setItem("10v_me_v2",JSON.stringify(me));}catch(e){}
+  applyTheme(th);
+  document.querySelectorAll("#register .tab").forEach(function(b){b.classList.remove("active")});
+  if(el)el.classList.add("active");
 }
 
+/* CLOUD SYNC */
+function pushCloud(path,data){
+  if(!fbUrl)return;
+  var base=fbUrl.replace(/\/+$/,"");
+  fetch(base+"/10v_portal/"+path+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}).catch(function(){});
+}
+function pullCloud(){
+  if(!fbUrl){
+    var sb=document.getElementById("syncBadge");if(sb)sb.textContent="Офлайн";
+    return;
+  }
+  var base=fbUrl.replace(/\/+$/,"");
+  fetch(base+"/10v_portal.json").then(function(r){return r.json();}).then(function(d){
+    var sb=document.getElementById("syncBadge");if(sb)sb.textContent="Онлайн";
+    if(!d)return;
+    if(d.posts){posts=d.posts;localStorage.setItem("10v_posts_v2",JSON.stringify(posts));renderPosts();}
+    if(d.scores){scores=d.scores;localStorage.setItem("10v_scores_v2",JSON.stringify(scores));renderRank();}
+    if(d.gifts){gifts=d.gifts;localStorage.setItem("10v_gifts_v2",JSON.stringify(gifts));renderGifts();}
+    if(d.hmVotes){hmVotes=d.hmVotes;localStorage.setItem("10v_hm_v2",JSON.stringify(hmVotes));renderHamgiin();}
+    if(d.meeting){meeting=d.meeting;localStorage.setItem("10v_meet_v2",JSON.stringify(meeting));updMeetingUI();}
+    if(d.kids){kids=d.kids;localStorage.setItem("10v_kids_v2",JSON.stringify(kids));populateGiftSelect();}
+  }).catch(function(){});
+}
+function saveFbUrl(){
+  fbUrl=document.getElementById("fbUrlInp").value.trim();
+  try{localStorage.setItem("10v_fb_v2",fbUrl);}catch(e){}
+  pullCloud();
+}
+
+/* БҮРТГҮҮЛЭХ ЦЭС (4 ОРОНТОЙ КОД + БАГШ / СУРАГЧ) */
+function pickRole(r){
+  pickedRole=r;
+  document.getElementById("roleStudent").classList.toggle("active",r==="Сурагч");
+  document.getElementById("roleTeacher").classList.toggle("active",r==="Ангийн багш");
+  document.getElementById("regPreviewRole").textContent="Сонголт: "+r;
+}
 function handlePhoto(ev){
   var file=ev.target.files&&ev.target.files[0];
   if(!file)return;
@@ -604,366 +641,246 @@ function handlePhoto(ev){
     var img=new Image();
     img.onload=function(){
       var canvas=document.createElement("canvas");
-      var maxW=240,scale=Math.min(1,maxW/img.width);
-      canvas.width=Math.round(img.width*scale);
-      canvas.height=Math.round(img.height*scale);
+      var maxW=220,scale=Math.min(1,maxW/img.width);
+      canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
       canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
       tempPhoto=canvas.toDataURL("image/jpeg",0.78);
-      syncProfileUI();
+      syncHeader();
     };
     img.src=e.target.result;
   };
   reader.readAsDataURL(file);
 }
-function clearPhoto(){tempPhoto="";me.photo="";syncProfileUI();}
-function saveProfile(){
-  var nm=document.getElementById("profNameInp").value.trim();
-  if(nm)me.name=nm;
-  if(tempPhoto)me.photo=tempPhoto;
-  try{localStorage.setItem("10v_me",JSON.stringify(me));}catch(e){}
-  if(me.name){
-    if(kids.indexOf(me.name)===-1){
-      kids.push(me.name);
-      try{localStorage.setItem("10v_kids",JSON.stringify(kids));}catch(e){}
-    }
-    if(!scores[me.name]){
-      scores[me.name]={pts:0,photo:me.photo||""};
-      try{localStorage.setItem("10v_scores",JSON.stringify(scores));}catch(e){}
-    }else if(me.photo){
-      scores[me.name].photo=me.photo;
-      try{localStorage.setItem("10v_scores",JSON.stringify(scores));}catch(e){}
-    }
+function clearPhoto(){tempPhoto="";me.photo="";syncHeader();}
+function completeRegister(){
+  var nm=document.getElementById("regNameInp").value.trim();
+  var cd=document.getElementById("regCodeInp").value.trim();
+  var err=document.getElementById("regErr");
+  if(!nm){err.textContent="Нэрээ бичнэ үү!";return;}
+  if(!/^\d{4}$/.test(cd)){err.textContent="Яг 4 оронтой тоон код оруулна уу!";return;}
+  if(pickedRole==="Ангийн багш" && cd!==TEACHER_CODE){
+    err.textContent="Багшийн 4 оронтой код буруу байна (жишээ код: 1010)";
+    return;
   }
-  syncProfileUI();
-  renderPosts();
+  err.textContent="";
+  me.name=nm;
+  me.code=cd;
+  me.role=pickedRole;
+  if(tempPhoto)me.photo=tempPhoto;
+  try{localStorage.setItem("10v_me_v2",JSON.stringify(me));}catch(e){}
+  ensureKid(nm,me.photo);
+  syncHeader();
   go("feed");
 }
-
-function formatMeetingDiff(){
-  if(!meeting || !meeting.target){
-    return {title:"Уулзалтын цаг тохируулаагүй байна",cd:"Огноо, цагаа тохируулаад тоолуур эхлүүлээрэй"};
+function ensureKid(nm,photo){
+  if(!nm)return;
+  if(kids.indexOf(nm)===-1){
+    kids.push(nm);
+    try{localStorage.setItem("10v_kids_v2",JSON.stringify(kids));}catch(e){}
+    pushCloud("kids",kids);
   }
-  var t=new Date(meeting.target).getTime();
-  if(isNaN(t))return {title:meeting.title||"Уулзалт",cd:"Буруу цаг байна"};
-  var diff=t-Date.now();
-  var title="⏳ "+(meeting.title||"Уулзалт");
-  if(diff<=0){
-    return {title:title,cd:"Уулзах цаг боллоо! 🎉"};
+  if(!scores[nm]){
+    scores[nm]={pts:0,photo:photo||""};
+  }else if(photo){
+    scores[nm].photo=photo;
   }
-  var totalSec=Math.floor(diff/1000);
-  var days=Math.floor(totalSec/86400);
-  var hrs=Math.floor((totalSec%86400)/3600);
-  var mins=Math.floor((totalSec%3600)/60);
-  var secs=totalSec%60;
-  return {
-    title:title,
-    cd:days+" өдөр • "+String(hrs).padStart(2,"0")+" цаг • "+String(mins).padStart(2,"0")+" мин • "+String(secs).padStart(2,"0")+" сек"
-  };
+  try{localStorage.setItem("10v_scores_v2",JSON.stringify(scores));}catch(e){}
+  pushCloud("scores",scores);
+  populateGiftSelect();
 }
-function updMeetingUI(){
-  var info=formatMeetingDiff();
-  var ft=document.getElementById("feedMeetTitle"),fc=document.getElementById("feedMeetCd");
-  var mt=document.getElementById("mDispTitle"),mc=document.getElementById("mDispCd");
-  if(ft)ft.textContent=info.title;
-  if(fc)fc.textContent=info.cd;
-  if(mt)mt.textContent=info.title;
-  if(mc)mc.textContent=info.cd;
-}
-function saveMeeting(){
-  var title=document.getElementById("mTitleInp").value.trim()||"Уулзалт";
-  var dVal=document.getElementById("mDateInp").value;
-  var tVal=document.getElementById("mTimeInp").value||"12:00";
-  if(!dVal)return;
-  meeting={title:title,target:dVal+"T"+tVal+":00"};
-  try{localStorage.setItem("10v_meeting",JSON.stringify(meeting));}catch(e){}
-  updMeetingUI();
-}
-function clearMeeting(){
-  meeting={title:"",target:""};
-  try{localStorage.setItem("10v_meeting",JSON.stringify(meeting));}catch(e){}
-  document.getElementById("mTitleInp").value="";
-  document.getElementById("mDateInp").value="";
-  document.getElementById("mTimeInp").value="";
-  updMeetingUI();
+function syncHeader(){
+  document.getElementById("topAv").outerHTML=avHtml(me.name,me.photo,"").replace('class="avatar "','id="topAv" class="avatar "');
+  document.getElementById("topUser").textContent=me.name?(me.role+" • @"+me.name):"Бүртгүүлээгүй";
+  var rp=document.getElementById("regPreview");
+  if(rp){
+    rp.outerHTML=avHtml(me.name,tempPhoto||me.photo,"avatar-lg").replace('class="avatar avatar-lg"','id="regPreview" class="avatar avatar-lg"');
+    document.getElementById("regPreviewName").textContent=me.name||"Нэр оруулаагүй";
+    document.getElementById("regPreviewRole").textContent="Сонголт: "+(me.role||pickedRole);
+  }
 }
 
+/* НАВИГАЦ (4 ХЭСЭГ + ТУСГАЙ ЦЭСҮҮД) */
 function go(id){
-  clearTimeout(tm);clearInterval(ci);clearInterval(qInt);clearInterval(bombInt);bombActive=false;
+  clearInterval(ci);clearInterval(qInt);clearInterval(bombInt);bombActive=false;
   pages.forEach(function(p){document.getElementById(p).classList.add("hidden");});
   document.getElementById(id).classList.remove("hidden");
+
+  var mainTab=id;
+  if(id==="register")mainTab="feed";
   document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.remove("active");});
-  var nb=document.getElementById("nav-"+id);if(nb)nb.classList.add("active");
+  var nb=document.getElementById("nav-"+mainTab);if(nb)nb.classList.add("active");
 
-  if(id==="feed"){renderPosts();updMeetingUI();}
-  if(id==="math"){genMath();}
-  if(id==="bomb"){
-    document.getElementById("bPrompt").textContent="Монгол улсын сэдэвт бөмбөг асаахад бэлэн!";
-    document.getElementById("bTimer").textContent="💣 12с";
-    document.getElementById("bMsg").textContent="";
-  }
-  if(id==="aha"){startDailyAha();}
-  if(id==="hasuult"){
-    document.getElementById("hQuestion").textContent=hasuultQuestions[hi];
-    renderHasuult();
-  }
-  if(id==="meet"){
-    document.getElementById("mTitleInp").value=meeting.title||"";
-    if(meeting.target && meeting.target.indexOf("T")>-1){
-      var parts=meeting.target.split("T");
-      document.getElementById("mDateInp").value=parts[0]||"";
-      document.getElementById("mTimeInp").value=(parts[1]||"").slice(0,5);
-    }
-    updMeetingUI();
-  }
-  if(id==="profile"){
+  if(id==="register"){
     tempPhoto=me.photo||"";
-    document.getElementById("profNameInp").value=me.name||"";
-    syncProfileUI();
+    pickedRole=me.role||"Сурагч";
+    document.getElementById("regNameInp").value=me.name||"";
+    document.getElementById("regCodeInp").value=me.code||"";
+    document.getElementById("fbUrlInp").value=fbUrl||"";
+    pickRole(pickedRole);
+    syncHeader();
   }
-  if(id==="hw")renderHw();
-  if(id==="sched"){
-    updClk();ci=setInterval(updClk,1000);renderKids();
-    var wd=new Date().getDay()-1;if(wd<0||wd>4)wd=0;
-    day(wd,document.querySelectorAll(".tab")[wd]);
-  }
-  if(id==="ref"){
-    rs="idle";var b=document.getElementById("tb");
-    b.style.background="#4f46e5";b.textContent="Эхлүүлэх бол дар 👆";
-    document.getElementById("rr").textContent="";
-  }
-}
-
-/* ТООНЫ БОДОЛТ (1 - 10,000) */
-function randRange(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
-function setMathMode(mode,el){
-  mathMode=mode;
-  document.querySelectorAll("#math .tab").forEach(function(b){b.classList.remove("active")});
-  if(el)el.classList.add("active");
-  genMath();
-}
-function genMath(){
-  var a,b,expr,hint;
-  if(mathMode==="add"){
-    a=randRange(120,6500);b=randRange(80,3400);
-    if(a+b>10000)a=10000-b-randRange(1,500);
-    if(a<1)a=123;
-    mathAns=a+b;
-    expr=a+" + "+b+" = ?";
-    hint="Нэмэх арга: зуутын ба аравтын орноор задалж хурдан нэмээрэй (1–10,000)";
-  }else if(mathMode==="sub"){
-    a=randRange(1500,10000);b=randRange(120,a-10);
-    mathAns=a-b;
-    expr=a+" − "+b+" = ?";
-    hint="Хасах арга: бүхэл зуут руу дөхүүлж хасвал хурдан гарна";
-  }else if(mathMode==="mul"){
-    a=randRange(12,250);b=randRange(2,35);
-    if(a*b>10000)a=Math.max(2,Math.floor(9500/b));
-    mathAns=a*b;
-    expr=a+" × "+b+" = ?";
-    hint="Үржих арга: задалж үржээд нэмээрэй (хариу ≤ 10,000)";
-  }else{
-    b=randRange(2,25);
-    var q=randRange(12,Math.floor(10000/b));
-    a=b*q;
-    mathAns=q;
-    expr=a+" ÷ "+b+" = ?";
-    hint="Хуваах арга: ямар тоогоор үржүүлэхэд "+a+" гарахыг ол";
-  }
-  document.getElementById("mExpr").textContent=expr;
-  document.getElementById("mHint").textContent=hint;
-  document.getElementById("mAnsInp").value="";
-  document.getElementById("mFeedback").textContent="";
-  document.getElementById("mScore").textContent=mathPts+" оноо";
-}
-function checkMath(){
-  var val=parseInt(document.getElementById("mAnsInp").value,10);
-  if(isNaN(val))return;
-  var fb=document.getElementById("mFeedback");
-  if(val===mathAns){
-    mathPts+=15;
-    addUserPoints(15);
-    document.getElementById("mScore").textContent=mathPts+" оноо";
-    fb.style.color="#86efac";
-    fb.textContent="✅ Зөв! +15 оноо (Хариу: "+mathAns+")";
-    setTimeout(genMath,750);
-  }else{
-    fb.style.color="#fca5a5";
-    fb.textContent="❌ Буруу байна. Зөв хариу: "+mathAns;
+  if(id==="feed"){renderPosts();updMeetingUI();}
+  if(id==="games"){genMath();startDailyAha();}
+  if(id==="hamgiin"){renderHamgiin();}
+  if(id==="leaders"){
+    renderRank();populateGiftSelect();renderGifts();
+    updClk();ci=setInterval(updClk,1000);
+    day(0,document.querySelectorAll("#leaders .tab")[0]);
   }
 }
 
-/* ДЭЛБЭРЭХ БӨМБӨГ (МОНГОЛ УЛС) */
-function startBombRound(){
-  clearInterval(bombInt);
-  bombCur=bombBank[Math.floor(Math.random()*bombBank.length)];
-  bombSec=12;
-  bombActive=true;
-  document.getElementById("bPrompt").textContent=bombCur.q;
-  document.getElementById("bTimer").textContent="💣 "+bombSec+"с";
-  document.getElementById("bTimer").classList.remove("boom");
-  document.getElementById("bAnsInp").value="";
-  document.getElementById("bMsg").textContent="";
-  bombInt=setInterval(function(){
-    bombSec--;
-    if(bombSec<=0){
-      clearInterval(bombInt);
-      bombActive=false;
-      document.getElementById("bTimer").textContent="💥 ДЭЛБЭРЛЭЭ! 0с";
-      document.getElementById("bTimer").classList.add("boom");
-      document.getElementById("bMsg").style.color="#fca5a5";
-      document.getElementById("bMsg").textContent="Хугацаа дууслаа! Хариу: "+bombCur.ans[0];
-    }else{
-      document.getElementById("bTimer").textContent="💣 "+bombSec+"с";
-    }
-  },1000);
-}
-function defuseBomb(){
-  if(!bombActive || !bombCur)return;
-  var raw=document.getElementById("bAnsInp").value.trim().toLowerCase();
-  if(!raw)return;
-  var ok=bombCur.ans.some(function(a){return raw===a || raw.indexOf(a)>-1;});
-  var msg=document.getElementById("bMsg");
-  if(ok){
-    bombPts+=20;
-    addUserPoints(20);
-    document.getElementById("bScore").textContent=bombPts+" оноо";
-    msg.style.color="#86efac";
-    msg.textContent="⚡ Бөмбөг шилжүүллээ! +20 оноо";
-    bombCur=bombBank[Math.floor(Math.random()*bombBank.length)];
-    bombSec=Math.max(7,bombSec);
-    document.getElementById("bPrompt").textContent=bombCur.q;
-    document.getElementById("bAnsInp").value="";
-  }else{
-    msg.style.color="#fcd34d";
-    msg.textContent="Дахин оролдоорой, цаг явж байна!";
+/* УУЛЗАЛТ & ХИЙХ ЗҮЙЛ */
+function toggleMeetEdit(){
+  var box=document.getElementById("meetEditBox");
+  box.classList.toggle("hidden");
+  document.getElementById("mTitleInp").value=meeting.title||"";
+  document.getElementById("mPlanInp").value=meeting.plan||"";
+  if(meeting.target && meeting.target.indexOf("T")>-1){
+    var p=meeting.target.split("T");
+    document.getElementById("mDateInp").value=p[0]||"";
+    document.getElementById("mTimeInp").value=(p[1]||"").slice(0,5);
   }
+}
+function saveMeeting(){
+  var t=document.getElementById("mTitleInp").value.trim()||"10В Уулзалт";
+  var d=document.getElementById("mDateInp").value;
+  var tmVal=document.getElementById("mTimeInp").value||"14:00";
+  var pl=document.getElementById("mPlanInp").value.trim();
+  if(!d)return;
+  meeting={title:t,target:d+"T"+tmVal+":00",plan:pl};
+  try{localStorage.setItem("10v_meet_v2",JSON.stringify(meeting));}catch(e){}
+  pushCloud("meeting",meeting);
+  document.getElementById("meetEditBox").classList.add("hidden");
+  updMeetingUI();
+}
+function updMeetingUI(){
+  var ft=document.getElementById("feedMeetTitle"),fc=document.getElementById("feedMeetCd"),fp=document.getElementById("feedMeetPlan");
+  if(!ft)return;
+  if(!meeting||!meeting.target){
+    ft.textContent="Уулзалтын цаг тохируулаагүй";
+    fc.textContent="Засах товчоор огноо, цаг оруулна уу";
+    fp.textContent="Уулзалт дээр хийх зүйл: —";
+    return;
+  }
+  var diff=new Date(meeting.target).getTime()-Date.now();
+  ft.textContent="⏳ "+meeting.title;
+  if(diff<=0){
+    fc.textContent="Уулзах цаг боллоо! 🎉";
+  }else{
+    var s=Math.floor(diff/1000),days=Math.floor(s/86400),hrs=Math.floor((s%86400)/3600),mins=Math.floor((s%3600)/60),sec=s%60;
+    fc.textContent=days+" өдөр • "+String(hrs).padStart(2,"0")+"ц "+String(mins).padStart(2,"0")+"м "+String(sec).padStart(2,"0")+"с";
+  }
+  fp.textContent="Уулзалт дээр хийх зүйл: "+(meeting.plan||"Тэмдэглээгүй байна");
 }
 
 /* ПОСТ */
 function addPost(){
   var inp=document.getElementById("postInp"),txt=inp.value.trim();
   if(!txt)return;
-  var now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
-  posts.unshift({author:me.name||"10В Сурагч",photo:me.photo||"",text:txt,time:hm,likes:0,liked:false});
-  try{localStorage.setItem("10v_posts",JSON.stringify(posts));}catch(e){}
+  var n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  posts.unshift({author:me.name||"Сурагч",role:me.role||"Сурагч",photo:me.photo||"",text:txt,time:hm,likes:0,liked:false});
+  try{localStorage.setItem("10v_posts_v2",JSON.stringify(posts));}catch(e){}
+  pushCloud("posts",posts);
   inp.value="";renderPosts();
 }
-function toggleLike(idx){
-  var p=posts[idx];if(!p)return;
+function toggleLike(i){
+  var p=posts[i];if(!p)return;
   p.liked=!p.liked;p.likes+=p.liked?1:-1;if(p.likes<0)p.likes=0;
-  try{localStorage.setItem("10v_posts",JSON.stringify(posts));}catch(e){}
-  renderPosts();
-}
-function delPost(idx){
-  posts.splice(idx,1);
-  try{localStorage.setItem("10v_posts",JSON.stringify(posts));}catch(e){}
-  renderPosts();
+  try{localStorage.setItem("10v_posts_v2",JSON.stringify(posts));}catch(e){}
+  pushCloud("posts",posts);renderPosts();
 }
 function renderPosts(){
   var box=document.getElementById("postFeed");
-  if(posts.length===0){
-    box.innerHTML='<div class="card" style="text-align:center"><span class="muted">Одоогоор пост алга. Дээрээс анхны постоо оруулаарай!</span></div>';
-    return;
-  }
+  if(!posts.length){box.innerHTML='<div class="card" style="text-align:center"><span class="muted">Одоогоор пост алга.</span></div>';return;}
   box.innerHTML=posts.map(function(p,i){
-    return'<div class="card"><div class="card-hd"><div class="post-meta">'+avHtml(p.author,p.photo,"avatar-sm")+'<div><div class="post-name">'+esc(p.author)+'</div><div class="post-time">'+esc(p.time)+'</div></div></div><button class="mini del" onclick="delPost('+i+')">✕</button></div><div class="post-body">'+esc(p.text)+'</div><div class="post-actions"><button class="act-btn '+(p.liked?"liked":"")+'" onclick="toggleLike('+i+')">'+(p.liked?"❤️":"🤍")+' '+p.likes+'</button><span class="muted">10В Feed</span></div></div>';
+    return'<div class="card"><div class="card-hd"><div class="post-meta">'+avHtml(p.author,p.photo,"avatar-sm")+'<div><div class="post-name">'+esc(p.author)+' <span class="badge">'+esc(p.role||"")+'</span></div><div class="post-time">'+esc(p.time)+'</div></div></div></div><div class="post-body">'+esc(p.text)+'</div><div class="post-actions"><button class="act-btn '+(p.liked?"liked":"")+'" onclick="toggleLike('+i+')">'+(p.liked?"❤️":"🤍")+' '+p.likes+'</button><span class="muted">10В</span></div></div>';
   }).join("");
 }
 
-/* ХАСУУЛТ */
-function curHMap(){if(!hData[hi])hData[hi]={};return hData[hi];}
-function saveH(){try{localStorage.setItem("10v_hasuult",JSON.stringify(hData));}catch(e){}}
-function addHasuultItem(){
-  var inp=document.getElementById("hNameInp"),v=inp.value.trim();if(!v)return;
-  var m=curHMap();m[v]=(m[v]||0)+1;saveH();inp.value="";renderHasuult();
+/* ТООНЫ БОДОЛТ (1 - 10,000) */
+function randRange(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function setMathMode(m,el){mathMode=m;document.querySelectorAll("#games .tabs .tab").forEach(function(b){b.classList.remove("active")});if(el)el.classList.add("active");genMath();}
+function genMath(){
+  var a,b,expr,hint;
+  if(mathMode==="add"){a=randRange(120,6500);b=randRange(80,3400);if(a+b>10000)a=Math.max(1,10000-b-randRange(1,300));mathAns=a+b;expr=a+" + "+b+" = ?";hint="Нэмэх арга (1–10,000)";}
+  else if(mathMode==="sub"){a=randRange(1500,10000);b=randRange(120,a-10);mathAns=a-b;expr=a+" − "+b+" = ?";hint="Хасах арга (1–10,000)";}
+  else if(mathMode==="mul"){a=randRange(12,250);b=randRange(2,35);if(a*b>10000)a=Math.max(2,Math.floor(9500/b));mathAns=a*b;expr=a+" × "+b+" = ?";hint="Үржих арга (хариу ≤ 10,000)";}
+  else{b=randRange(2,25);var q=randRange(12,Math.max(12,Math.floor(10000/b)));a=b*q;mathAns=q;expr=a+" ÷ "+b+" = ?";hint="Хуваах арга (1–10,000)";}
+  document.getElementById("mExpr").textContent=expr;
+  document.getElementById("mHint").textContent=hint;
+  document.getElementById("mAnsInp").value="";
+  document.getElementById("mFeedback").textContent="";
 }
-function chgH(k,d){var m=curHMap();m[k]=(m[k]||0)+d;if(m[k]<0)m[k]=0;saveH();renderHasuult();}
-function delH(k){var m=curHMap();delete m[k];saveH();renderHasuult();}
-function nextHasuultQ(){hi=(hi+1)%hasuultQuestions.length;document.getElementById("hQuestion").textContent=hasuultQuestions[hi];renderHasuult();}
-function renderHasuult(){
-  var m=curHMap(),keys=Object.keys(m).sort(function(a,b){return m[b]-m[a];});
-  var el=document.getElementById("hList");
-  if(keys.length===0){el.innerHTML='<div class="muted" style="padding:8px 0">Одоогоор хасуултын нэр алга.</div>';return;}
-  el.innerHTML=keys.map(function(k,idx){
-    return'<div class="row"><span><b>'+(idx+1)+'. '+esc(k)+'</b></span><span style="display:flex;align-items:center;gap:5px"><span class="badge">'+m[k]+'</span><button class="mini plus" onclick="chgH(\''+esc(k).replace(/'/g,"\\'")+'\',1)">+1</button><button class="mini minus" onclick="chgH(\''+esc(k).replace(/'/g,"\\'")+'\',-1)">−1</button><button class="mini del" onclick="delH(\''+esc(k).replace(/'/g,"\\'")+'\')">✕</button></span></div>';
-  }).join("");
-}
-
-/* ОНОО & ЧАНСАА */
-function addUserPoints(delta){
-  if(delta<=0)return;
-  var player=me.name||"10В Сурагч";
-  if(!scores[player])scores[player]={pts:0,photo:me.photo||""};
-  scores[player].pts+=delta;
-  if(me.photo)scores[player].photo=me.photo;
-  try{localStorage.setItem("10v_scores",JSON.stringify(scores));}catch(e){}
-  renderRank();
-}
-function renderRank(){
-  var player=me.name||"10В Сурагч";
-  var myPts=(scores[player]&&scores[player].pts)||0;
-  var lbl=document.getElementById("myTotalPts");if(lbl)lbl.textContent="Миний оноо: "+myPts;
-  var box=document.getElementById("rankList");if(!box)return;
-  var arr=Object.keys(scores).map(function(k){return{name:k,pts:scores[k].pts||0,photo:scores[k].photo||""};}).sort(function(a,b){return b.pts-a.pts;});
-  if(arr.length===0){box.innerHTML='<div class="muted" style="padding:8px 0">Асуулт эсвэл тоглоомд оноо цуглуулж чансаанд бичигдээрэй!</div>';return;}
-  var medals=["🥇","🥈","🥉"];
-  box.innerHTML=arr.map(function(item,idx){
-    var rk=medals[idx]||("#"+(idx+1));
-    return'<div class="row"><div class="post-meta"><b>'+rk+'</b>'+avHtml(item.name,item.photo,"avatar-sm")+'<span class="post-name">'+esc(item.name)+'</span></div><span class="badge">'+item.pts+' оноо</span></div>';
-  }).join("");
+function checkMath(){
+  var v=parseInt(document.getElementById("mAnsInp").value,10);if(isNaN(v))return;
+  var fb=document.getElementById("mFeedback");
+  if(v===mathAns){mathPts+=15;addUserPoints(15);document.getElementById("mScore").textContent=mathPts+" оноо";fb.style.color="#86efac";fb.textContent="✅ Зөв! +15 оноо";setTimeout(genMath,600);}
+  else{fb.style.color="#fca5a5";fb.textContent="❌ Буруу! Хариу: "+mathAns;}
 }
 
-/* АХА 7 АСУУЛТ • 15 СЕК */
+/* ДЭЛБЭРЭХ БӨМБӨГ (МОНГОЛ + АХА САНГААС АВНА) */
+function getCombinedBombPool(){
+  var pool=bombBank.slice();
+  for(var i=0;i<ahaBank.length;i++){
+    var item=ahaBank[i];
+    var ansStr=item[item[3]+1].toLowerCase();
+    pool.push({q:item[0],ans:[ansStr,ansStr.split(" ")[0]]});
+  }
+  return pool;
+}
+function startBombRound(){
+  clearInterval(bombInt);
+  var pool=getCombinedBombPool();
+  bombCur=pool[Math.floor(Math.random()*pool.length)];
+  bombSec=12;bombActive=true;
+  document.getElementById("bPrompt").textContent=bombCur.q;
+  document.getElementById("bTimer").textContent="💣 "+bombSec+"с";
+  document.getElementById("bMsg").textContent="";
+  bombInt=setInterval(function(){
+    bombSec--;
+    if(bombSec<=0){
+      clearInterval(bombInt);bombActive=false;
+      document.getElementById("bTimer").textContent="💥 ДЭЛБЭРЛЭЭ!";
+      document.getElementById("bMsg").style.color="#fca5a5";
+      document.getElementById("bMsg").textContent="Хариу: "+bombCur.ans[0];
+    }else{document.getElementById("bTimer").textContent="💣 "+bombSec+"с";}
+  },1000);
+}
+function defuseBomb(){
+  if(!bombActive||!bombCur)return;
+  var raw=document.getElementById("bAnsInp").value.trim().toLowerCase();if(!raw)return;
+  var ok=bombCur.ans.some(function(a){return a && (raw===a || raw.indexOf(a)>-1 || a.indexOf(raw)>-1);});
+  var msg=document.getElementById("bMsg");
+  if(ok){
+    bombPts+=20;addUserPoints(20);document.getElementById("bScore").textContent=bombPts+" оноо";
+    msg.style.color="#86efac";msg.textContent="⚡ Шилжүүллээ! +20 оноо";
+    var pool=getCombinedBombPool();
+    bombCur=pool[Math.floor(Math.random()*pool.length)];
+    bombSec=Math.max(7,bombSec);
+    document.getElementById("bPrompt").textContent=bombCur.q;
+    document.getElementById("bAnsInp").value="";
+  }else{msg.style.color="#fcd34d";msg.textContent="Дахин оролдоорой!";}
+}
+
+/* АХА ӨДӨРТ 5 АСУУЛТ (15 СЕК) */
 function startDailyAha(){
   clearInterval(qInt);
   var d=new Date(),seed=d.getFullYear()*1000+d.getMonth()*50+d.getDate();
   dq=[];
-  for(var i=0;i<7;i++){
-    var raw=qs[(seed*7+i*13)%qs.length];
-    var ans=raw[raw[4]+1];
+  for(var i=0;i<5;i++){
+    var raw=ahaBank[(seed*5+i*7)%ahaBank.length];
+    var ans=raw[raw[3]+1];
     var opts=[raw[1],raw[2],raw[3]].sort(function(){return Math.random()-0.5;});
     dq.push([raw[0],opts[0],opts[1],opts[2],opts.indexOf(ans)]);
   }
   qi=0;sc=0;runPts=0;
   document.getElementById("qs").textContent="";
   document.getElementById("qRestartBtn").classList.add("hidden");
-  renderRank();loadQ();
-}
-function startQuestionTimer(){
-  clearInterval(qInt);timeLeft=15;
-  var tEl=document.getElementById("qTimer"),bEl=document.getElementById("qBar");
-  tEl.textContent="15с";tEl.classList.remove("urgent");bEl.style.width="100%";
-  qInt=setInterval(function(){
-    timeLeft--;if(timeLeft<0)timeLeft=0;
-    tEl.textContent=timeLeft+"с";bEl.style.width=((timeLeft/15)*100)+"%";
-    if(timeLeft<=5)tEl.classList.add("urgent");
-    if(timeLeft<=0){
-      clearInterval(qInt);
-      if(!qLocked){
-        qLocked=true;
-        var all=document.querySelectorAll("#qo .opt");all.forEach(function(x){x.disabled=true});
-        var ci2=dq[qi][4];if(all[ci2])all[ci2].classList.add("ok");
-        document.getElementById("qs").textContent="⏰ 15 секунд дууслаа!";
-        setTimeout(advanceQ,900);
-      }
-    }
-  },1000);
-}
-function advanceQ(){
-  qi++;
-  if(qi<7)loadQ();
-  else{
-    clearInterval(qInt);
-    document.getElementById("qo").innerHTML="";
-    document.getElementById("qTimer").textContent="0с";document.getElementById("qBar").style.width="0%";
-    document.getElementById("qt").textContent="Өнөөдрийн 7 асуулт дууслаа! 🎉";
-    document.getElementById("qs").textContent="Зөв хариулт: "+sc+"/7 • +"+runPts+" оноо";
-    document.getElementById("qRestartBtn").classList.remove("hidden");
-  }
+  loadQ();
 }
 function loadQ(){
   qLocked=false;var it=dq[qi];
-  document.getElementById("qp").textContent=(qi+1)+" / 7";
+  document.getElementById("qp").textContent=(qi+1)+" / 5";
   document.getElementById("qt").textContent=it[0];
   document.getElementById("qs").textContent="";
   var box=document.getElementById("qo");box.innerHTML="";
@@ -973,15 +890,140 @@ function loadQ(){
       if(qLocked)return;qLocked=true;clearInterval(qInt);
       var all=document.querySelectorAll("#qo .opt");all.forEach(function(x){x.disabled=true});
       if(i===it[4]){b.classList.add("ok");sc++;var earned=10+timeLeft;runPts+=earned;addUserPoints(earned);document.getElementById("qs").textContent="✅ Зөв! +"+earned+" оноо";}
-      else{b.classList.add("no");all[it[4]].classList.add("ok");document.getElementById("qs").textContent="❌ Буруу хариулт";}
-      setTimeout(advanceQ,850);
+      else{b.classList.add("no");all[it[4]].classList.add("ok");document.getElementById("qs").textContent="❌ Буруу";}
+      setTimeout(advanceQ,800);
     };
     box.appendChild(b);
   });
-  startQuestionTimer();
+  clearInterval(qInt);timeLeft=15;
+  var tEl=document.getElementById("qTimer"),bEl=document.getElementById("qBar");
+  tEl.textContent="15с";bEl.style.width="100%";
+  qInt=setInterval(function(){
+    timeLeft--;if(timeLeft<0)timeLeft=0;
+    tEl.textContent=timeLeft+"с";bEl.style.width=((timeLeft/15)*100)+"%";
+    if(timeLeft<=0){clearInterval(qInt);if(!qLocked){qLocked=true;document.getElementById("qs").textContent="⏰ Хугацаа дууслаа!";setTimeout(advanceQ,800);}}
+  },1000);
+}
+function advanceQ(){
+  qi++;
+  if(qi<5)loadQ();
+  else{
+    clearInterval(qInt);document.getElementById("qo").innerHTML="";
+    document.getElementById("qt").textContent="Өнөөдрийн 5 асуулт дууслаа! 🎉";
+    document.getElementById("qs").textContent="Зөв: "+sc+"/5 • +"+runPts+" оноо";
+    document.getElementById("qRestartBtn").classList.remove("hidden");
+  }
 }
 
-/* ХУВААРЬ, БҮРТГЭЛ, ДААЛГАВАР, РЕФЛЕКС */
+/* ХАМГИЙН ХАМГИЙН (100 АСУУЛТ + ХЭН ХАМГИЙН ОЛОН САНАЛ АВСАН & ЮУН ДЭЭР) */
+function prevHamgiin(){hi=(hi-1+hamgiinQuestions.length)%hamgiinQuestions.length;renderHamgiin();}
+function nextHamgiin(){hi=(hi+1)%hamgiinQuestions.length;renderHamgiin();}
+function rndHamgiin(){hi=Math.floor(Math.random()*hamgiinQuestions.length);renderHamgiin();}
+function voteHamgiin(){
+  var inp=document.getElementById("hmPersonInp"),person=inp.value.trim();if(!person)return;
+  ensureKid(person,"");
+  if(!hmVotes[person])hmVotes[person]={total:0,topics:{}};
+  hmVotes[person].total++;
+  var qText=hamgiinQuestions[hi];
+  hmVotes[person].topics[qText]=(hmVotes[person].topics[qText]||0)+1;
+  try{localStorage.setItem("10v_hm_v2",JSON.stringify(hmVotes));}catch(e){}
+  pushCloud("hmVotes",hmVotes);
+  inp.value="";renderHamgiin();
+}
+function renderHamgiin(){
+  document.getElementById("hmIdxBadge").textContent=(hi+1)+" / 100";
+  var qText=hamgiinQuestions[hi];
+  document.getElementById("hmQuestion").textContent=qText;
+
+  var curArr=Object.keys(hmVotes).map(function(p){
+    return{name:p,cnt:(hmVotes[p].topics&&hmVotes[p].topics[qText])||0};
+  }).filter(function(x){return x.cnt>0;}).sort(function(a,b){return b.cnt-a.cnt;});
+
+  var curEl=document.getElementById("hmCurrentList");
+  curEl.innerHTML=!curArr.length
+    ?'<div class="muted" style="padding:6px 0">Энэ асуултад одоогоор санал алга.</div>'
+    :curArr.map(function(x,i){
+      return'<div class="row"><span><b>'+(i+1)+'. '+esc(x.name)+'</b></span><span class="badge">'+x.cnt+' санал</span></div>';
+    }).join("");
+
+  var allArr=Object.keys(hmVotes).map(function(p){
+    var tObj=hmVotes[p].topics||{};
+    var details=Object.keys(tObj).sort(function(a,b){return tObj[b]-tObj[a];}).map(function(tk){
+      return tk+" ("+tObj[tk]+")";
+    });
+    return{name:p,total:hmVotes[p].total||0,details:details};
+  }).sort(function(a,b){return b.total-a.total;});
+
+  var sumEl=document.getElementById("hmSummaryList");
+  sumEl.innerHTML=!allArr.length
+    ?'<div class="muted" style="padding:6px 0">Санал өгөхөд энд харагдана.</div>'
+    :allArr.map(function(x,i){
+      return'<div class="row" style="align-items:flex-start"><div><b>'+(i+1)+'. '+esc(x.name)+'</b><div class="muted" style="margin-top:3px">Юун дээр: '+esc(x.details.join(" • "))+'</div></div><span class="badge">'+x.total+' нийт</span></div>';
+    }).join("");
+}
+
+/* АМЖИЛТЫН ХҮСНЭГТ (АВТОМАТ ЭРЭМБЭТЭЙ, СОНГУУЛАХГҮЙ) */
+function addUserPoints(delta){
+  var player=me.name||"10В Сурагч";
+  if(!scores[player])scores[player]={pts:0,photo:me.photo||""};
+  scores[player].pts=Math.max(0,(scores[player].pts||0)+delta);
+  if(me.photo)scores[player].photo=me.photo;
+  try{localStorage.setItem("10v_scores_v2",JSON.stringify(scores));}catch(e){}
+  pushCloud("scores",scores);
+  renderRank();
+}
+function addAutoKid(){
+  var inp=document.getElementById("ptKidInp"),nm=inp.value.trim();if(!nm)return;
+  ensureKid(nm,"");
+  inp.value="";renderRank();populateGiftSelect();
+}
+function adjustKidPts(nm,d){
+  if(!scores[nm])scores[nm]={pts:0,photo:""};
+  scores[nm].pts=Math.max(0,(scores[nm].pts||0)+d);
+  try{localStorage.setItem("10v_scores_v2",JSON.stringify(scores));}catch(e){}
+  pushCloud("scores",scores);
+  renderRank();
+}
+function renderRank(){
+  var player=me.name||"10В Сурагч";
+  var myLbl=document.getElementById("myTotalPts");
+  if(myLbl)myLbl.textContent="Миний оноо: "+((scores[player]&&scores[player].pts)||0);
+  var box=document.getElementById("rankList");if(!box)return;
+  var arr=Object.keys(scores).map(function(k){return{name:k,pts:scores[k].pts||0,photo:scores[k].photo||""};})
+    .sort(function(a,b){return b.pts-a.pts;});
+  if(!arr.length){box.innerHTML='<div class="muted" style="padding:6px 0">Сурагч нэмэхэд автоматаар эрэмбэлэгдэнэ.</div>';return;}
+  var medals=["🥇","🥈","🥉"];
+  box.innerHTML=arr.map(function(item,i){
+    var rk=medals[i]||("#"+(i+1));
+    return'<div class="row"><div class="post-meta"><b>'+rk+'</b>'+avHtml(item.name,item.photo,"avatar-sm")+'<span class="post-name">'+esc(item.name)+'</span></div><span style="display:flex;align-items:center;gap:5px"><span class="badge">'+item.pts+'</span><button class="mini plus" onclick="adjustKidPts(\''+esc(item.name).replace(/'/g,"\\'")+'\',10)">+10</button><button class="mini minus" onclick="adjustKidPts(\''+esc(item.name).replace(/'/g,"\\'")+'\',-10)">−10</button></span></div>';
+  }).join("");
+}
+
+/* БЭЛЭГ (GIFT) */
+function populateGiftSelect(){
+  var sel=document.getElementById("giftToSel");if(!sel)return;
+  var list=kids.length?kids:["Тэмүүлэн","Анужин","Билгүүн"];
+  sel.innerHTML=list.map(function(k){return'<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join("");
+}
+function sendGift(){
+  var to=document.getElementById("giftToSel").value;
+  var item=document.getElementById("giftItemSel").value;
+  var from=me.name||"Нэргүй";
+  if(!to)return;
+  gifts.unshift({from:from,to:to,item:item,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
+  try{localStorage.setItem("10v_gifts_v2",JSON.stringify(gifts));}catch(e){}
+  pushCloud("gifts",gifts);
+  renderGifts();
+}
+function renderGifts(){
+  var box=document.getElementById("giftList");if(!box)return;
+  if(!gifts.length){box.innerHTML='<div class="muted" style="padding:6px 0">Одоогоор бэлэг илгээгээгүй байна.</div>';return;}
+  box.innerHTML=gifts.slice(0,12).map(function(g){
+    return'<div class="row"><span><b>'+esc(g.from)+'</b> ➔ <b>'+esc(g.to)+'</b>: '+esc(g.item)+'</span><span class="muted">'+esc(g.time)+'</span></div>';
+  }).join("");
+}
+
+/* ХУВААРЬ & БАГ */
 function toMin(s){var p=s.split(":");return parseInt(p[0])*60+parseInt(p[1]);}
 function updClk(){
   var n=new Date(),cur=n.getHours()*60+n.getMinutes(),sec=n.getSeconds();
@@ -989,53 +1031,35 @@ function updClk(){
   var msg="Хичээлийн бус цаг";
   for(var i=0;i<slots.length;i++){
     var a=toMin(slots[i][0]),b=toMin(slots[i][1]);
-    if(cur>=a&&cur<b){var rem=(b-cur)*60-sec;msg=(i+1)+"-р цаг • Үлдсэн: "+Math.floor(rem/60)+" мин "+String(rem%60).padStart(2,"0")+" сек";break;}
-    if(i<6){var nx=toMin(slots[i+1][0]);if(cur>=b&&cur<nx){var rem2=(nx-cur)*60-sec;msg="Завсарлагаа • Дараагийн цаг хүртэл "+Math.floor(rem2/60)+" мин "+String(rem2%60).padStart(2,"0")+" сек";break;}}
+    if(cur>=a&&cur<b){var rem=(b-cur)*60-sec;msg=(i+1)+"-р цаг • Үлдсэн: "+Math.floor(rem/60)+"м "+String(rem%60).padStart(2,"0")+"с";break;}
   }
-  document.getElementById("clk").innerHTML="🕒 "+hm+"<br><span style='color:#f472b6'>⏱️ "+msg+"</span>";
+  var el=document.getElementById("clk");if(el)el.innerHTML="🕒 "+hm+"<br><span style='color:#ec4899'>⏱️ "+msg+"</span>";
 }
 function day(d,el){
-  document.querySelectorAll("#sched .tab").forEach(function(b){b.classList.remove("active")});
+  document.querySelectorAll("#leaders .tabs .tab").forEach(function(b){b.classList.remove("active")});
   if(el)el.classList.add("active");
   document.getElementById("sl").innerHTML=slots.map(function(s,i){
     return'<div class="row"><span><b>'+(i+1)+'-р цаг</b> ('+s[0]+'-'+s[1]+')</span><span>'+esc(sch[d][i])+'</span></div>';
   }).join("");
 }
-function renderKids(){
-  document.getElementById("st").textContent="👥 Бүртгүүлсэн сурагчид ("+kids.length+")";
-  document.getElementById("sg").innerHTML=kids.length===0?'<span class="muted">Одоогоор нэр алга.</span>':kids.map(function(k,i){
-    var p=(k===me.name)?me.photo:"";
-    return'<div class="chip" onclick="delKid('+i+')">'+avHtml(k,p,"avatar-sm")+'<span>'+esc(k)+' ✕</span></div>';
-  }).join("");
-}
-function addKid(){var inp=document.getElementById("nm"),v=inp.value.trim();if(!v)return;kids.push(v);try{localStorage.setItem("10v_kids",JSON.stringify(kids));}catch(e){}inp.value="";renderKids();}
-function delKid(i){kids.splice(i,1);try{localStorage.setItem("10v_kids",JSON.stringify(kids));}catch(e){}renderKids();document.getElementById("pk").textContent="";}
-function rnd(){if(kids.length===0){document.getElementById("pk").textContent="Эхлээд нэр бүртгүүлнэ үү!";return;}document.getElementById("pk").textContent="🎯 "+kids[Math.floor(Math.random()*kids.length)];}
 function mkTeams(){
   var out=document.getElementById("tmOut"),cnt=parseInt(document.getElementById("tc").value);
-  if(kids.length<cnt){out.innerHTML='<div class="team" style="color:#fca5a5">Хамгийн багадаа '+cnt+' сурагч бүртгүүлнэ үү!</div>';return;}
-  var arr=kids.slice().sort(function(){return Math.random()-0.5;});var teams=[];for(var i=0;i<cnt;i++)teams.push([]);
+  var pool=kids.length?kids:Object.keys(scores);
+  if(pool.length<cnt){out.innerHTML='<div class="team" style="color:#fca5a5">Хамгийн багадаа '+cnt+' хүн нэмнэ үү!</div>';return;}
+  var arr=pool.slice().sort(function(){return Math.random()-0.5;});var teams=[];for(var i=0;i<cnt;i++)teams.push([]);
   arr.forEach(function(k,idx){teams[idx%cnt].push(k);});
   out.innerHTML=teams.map(function(t,i){return'<div class="team"><b>'+(i+1)+'-р баг:</b> '+esc(t.join(", "))+'</div>';}).join("");
 }
-function addHw(){var s=document.getElementById("hs"),t=document.getElementById("ht");if(!t.value.trim())return;hws.push([s.value.trim()||"Даалгавар",t.value.trim()]);try{localStorage.setItem("10v_hws",JSON.stringify(hws));}catch(e){}s.value="";t.value="";renderHw();}
-function delHw(i){hws.splice(i,1);try{localStorage.setItem("10v_hws",JSON.stringify(hws));}catch(e){}renderHw();}
-function renderHw(){
-  document.getElementById("hl").innerHTML=hws.length===0?'<div class="muted" style="padding:8px 0">Одоогоор даалгавар алга.</div>':hws.map(function(x,i){
-    return'<div class="row"><span><b>'+esc(x[0])+':</b> '+esc(x[1])+'</span><button class="mini del" onclick="delHw('+i+')">✕</button></div>';
-  }).join("");
-}
-function tap(){
-  var b=document.getElementById("tb"),r=document.getElementById("rr");
-  if(rs==="idle"){rs="wait";b.style.background="#ef4444";b.textContent="Хүлээгээрэй... ✋";r.textContent="";tm=setTimeout(function(){rs="go";b.style.background="#22c55e";b.textContent="ОДОО ДАР! ⚡";st0=Date.now();},Math.floor(Math.random()*2500)+1500);}
-  else if(rs==="wait"){clearTimeout(tm);rs="idle";b.style.background="#f59e0b";b.textContent="Эрт дарчихлаа! Дахин дар";}
-  else if(rs==="go"){var ms=Date.now()-st0;rs="idle";b.style.background="#4f46e5";b.textContent="Дахин тоглох 🔄";r.textContent="Хурд: "+ms+" мс! 🚀";}
-}
 
-syncProfileUI();
+applyTheme(me.theme||"");
+syncHeader();
 renderPosts();
 updMeetingUI();
 renderRank();
+populateGiftSelect();
+renderGifts();
+pullCloud();
+if(!me.name){go("register");}
 mcTimer=setInterval(updMeetingUI,1000);
 </script>
 </body>
