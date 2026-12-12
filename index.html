@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10В Ангийн Портал</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#1e1b4b,#4c1d95);display:flex;justify-content:center;align-items:center;padding:14px}
+.app{background:#fff;width:100%;max-width:420px;border-radius:18px;padding:18px;box-shadow:0 12px 25px rgba(0,0,0,.3);text-align:center}
+h1{margin:0 0 6px;font-size:21px;color:#4f46e5}
+.sub{color:#6b7280;font-size:13px;margin-bottom:12px}
+.card{background:#f5f3ff;border:2px solid #ddd6fe;border-radius:12px;padding:13px;margin-bottom:10px;text-align:left;cursor:pointer}
+.card b{font-size:15px;color:#1e1b4b;display:block}
+.card span{font-size:12px;color:#6b7280}
+.btn{width:100%;padding:11px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
+.pri{background:#4f46e5;color:#fff}
+.back{background:#e5e7eb;color:#374151;margin-top:12px}
+.hidden{display:none}
+.opt{width:100%;padding:11px;margin-top:7px;border:2px solid #e5e7eb;border-radius:10px;background:#f9fafb;font-size:14px;font-weight:600;cursor:pointer}
+.ok{background:#dcfce7;border-color:#22c55e;color:#15803d}
+.no{background:#fee2e2;border-color:#ef4444;color:#b91c1c}
+.tap{width:100%;height:140px;border-radius:12px;display:flex;justify-content:center;align-items:center;font-size:18px;font-weight:800;color:#fff;cursor:pointer;margin-top:10px}
+.clock{background:#eef2ff;border-radius:10px;padding:9px;margin-bottom:10px;font-weight:700;color:#312e81;font-size:13px}
+.tabs{display:flex;gap:4px;margin-bottom:8px}
+.tab{flex:1;padding:7px 2px;border:1px solid #c7d2fe;border-radius:7px;background:#f5f3ff;font-size:12px;font-weight:700;cursor:pointer}
+.tab.active{background:#4f46e5;color:#fff}
+.list{text-align:left;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:12px}
+.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e5e7eb}
+.row:last-child{border-bottom:none}
+.box{text-align:left;background:#f5f3ff;border-radius:10px;padding:10px}
+.reg{display:flex;gap:6px;margin-top:6px}
+.reg input{flex:1;padding:8px 10px;border:1px solid #c7d2fe;border-radius:8px;font-size:13px}
+.reg button{padding:8px 12px;border:none;border-radius:8px;background:#4f46e5;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:5px;max-height:130px;overflow-y:auto;margin-top:8px}
+.chip{background:#fff;border:1px solid #ddd6fe;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="m">
+    <h1>🎮 10В Ангийн Портал</h1>
+    <p class="sub">АХА тоглоом, хуваарь, ангийн бүртгэл</p>
+    <div class="card" onclick="go('q')"><b>🧠 Өнөөдрийн АХА Асуулт</b><span>Өдөр бүр өөр 5 асуулт гарч ирнэ</span></div>
+    <div class="card" onclick="go('s')"><b>📅 Хуваарь & Сурагч Бүртгэх</b><span>08:00-аас 7 цаг, 5 мин завсарлагаа, нэрээ бүртгүүлэх</span></div>
+    <div class="card" onclick="go('r')"><b>⚡ Рефлекс Шалгах</b><span>Ногоон болонгуут хамгийн хурдан дар!</span></div>
+  </div>
+
+  <div id="q" class="hidden">
+    <h1>🧠 АХА Асуулт</h1>
+    <p class="sub" id="qp"></p>
+    <h3 id="qt" style="font-size:16px"></h3>
+    <div id="qo"></div>
+    <p id="qs" style="font-weight:700;color:#4f46e5"></p>
+    <button class="btn back" onclick="go('m')">⬅ Буцах</button>
+  </div>
+
+  <div id="s" class="hidden">
+    <h1>📅 10В Хуваарь & Бүртгэл</h1>
+    <div class="clock" id="clk">🕒 Цаг...</div>
+    <div class="tabs">
+      <button class="tab active" onclick="day(0,this)">Дав</button>
+      <button class="tab" onclick="day(1,this)">Мяг</button>
+      <button class="tab" onclick="day(2,this)">Лха</button>
+      <button class="tab" onclick="day(3,this)">Пүр</button>
+      <button class="tab" onclick="day(4,this)">Баа</button>
+    </div>
+    <div class="list" id="sl"></div>
+    <div class="box">
+      <b style="font-size:13px" id="st">👥 Бүртгүүлсэн сурагчид (0)</b>
+      <div class="reg">
+        <input type="text" id="nm" placeholder="Нэрээ бичнэ үү..." />
+        <button onclick="addKid()">+ Бүртгэх</button>
+      </div>
+      <div class="chips" id="sg"></div>
+      <button class="btn pri" onclick="rnd()">🎲 Санамсаргүй сурагч</button>
+      <div id="pk" style="margin-top:6px;font-weight:700;font-size:13px;color:#15803d"></div>
+    </div>
+    <button class="btn back" onclick="go('m')">⬅ Буцах</button>
+  </div>
+
+  <div id="r" class="hidden">
+    <h1>⚡ Рефлекс Шалгах</h1>
+    <p class="sub">НОГООН болонгуут шууд дар!</p>
+    <div id="tb" class="tap" style="background:#4f46e5" onclick="tap()">Эхлүүлэх бол дар 👆</div>
+    <p id="rr" style="font-weight:700"></p>
+    <button class="btn back" onclick="go('m')">⬅ Буцах</button>
+  </div>
+</div>
+
+<script>
+var tm=null,ci=null,rs="idle",st0=0,qi=0,sc=0,dq=[];
+var slots=[
+  ["08:00","08:40"],["08:45","09:25"],["09:30","10:10"],
+  ["10:15","10:55"],["11:00","11:40"],["11:45","12:25"],["12:30","13:10"]
+];
+var sch=[
+  ["Нийгэм","Физик","Физик","Математик","Математик","Англи хэл","Англи хэл"],
+  ["Биеийн тамир","Уран зохиол","Газар зүй","Газар зүй","Түүх","Англи хэл","Мэдээлэл зүй/Т"],
+  ["Биеийн тамир","Иргэний/б","Иргэний/б","Математик","Үндэсний/б","Үндэсний/б","Эрүүл мэнд"],
+  ["Монгол/Х","М/Х/Би/Хи/Сонгон","Англи хэл сонгон","Мат сонгон","Мат сонгон","Ни/Хи сонгон","—"],
+  ["Биологи","Биологи","Хими","Хими","Нийгэм","Дизайн/Т","Дизайн/Т"]
+];
+var kids=[];
+try{kids=JSON.parse(localStorage.getItem("10v_kids"))||[];}catch(e){kids=[];}
+
+var qs=[
+  ["Дэлхийн хамгийн том амьтан?","Хөх халим","Заан","Акула",0],
+  ["Хамгийн хурдан гүйдэг амьтан?","Арслан","Гепард","Адуу",1],
+  ["Хамгийн удаан амьдардаг амьтан?","Хэрээ","Яст мэлхий","Халим",1],
+  ["Хамгийн өндөр амьтан?","Тэмээ","Анааш","Заан",1],
+  ["Хамгийн ухаантай далайн амьтан?","Далайн гахай","Наймаалж","Хав",0],
+  ["Хамгийн жижиг шувуу?","Хараацай","Колибри","Болжмор",1],
+  ["Хамгийн их унтдаг амьтан?","Баавгай","Коала","Муур",1],
+  ["Хамгийн хурдан нисдэг шувуу?","Бүргэд","Харцага","Тагтаа",1],
+  ["Хамгийн том махчин амьтан?","Арслан","Цагаан баавгай","Бар",1],
+  ["Хамгийн том шувуу?","Бүргэд","Тэмээн тоть","Хун",1],
+  ["Дэлхийн хамгийн том тив?","Ази","Африк","Европ",0],
+  ["Хамгийн урт гол?","Амазон","Нил","Волга",1],
+  ["Хамгийн гүн нуур?","Хөвсгөл","Байгал нуур","Каспийн",1],
+  ["Хамгийн өндөр уул?","Килиманжаро","Эверест","Монблан",1],
+  ["Хамгийн халуун цөл?","Говь","Сахарын цөл","Атакама",1],
+  ["Хамгийн олон аралтай улс?","Япон","Индонез","Грек",1],
+  ["Хамгийн том далай?","Атлантын","Номхон далай","Энэтхэгийн",1],
+  ["Хамгийн хүйтэн газар?","Оймякон","Антарктид","Аляск",1],
+  ["Хамгийн том арал?","Мадагаскар","Гренланд","Борнео",1],
+  ["Хамгийн олон цагийн бүстэй улс?","АНУ","Орос","Канад",1],
+  ["Хамгийн нам газар?","Үхсэн тэнгис","Турфан","Данакил",0],
+  ["Хамгийн олон нууртай улс?","Финланд","Канад","Швед",1],
+  ["Цэнхэр, шар өнгөний дундаас ямар өнгө гардаг вэ?","Ногоон","Ягаан","Улбар шар",0],
+  ["МУ-ын үндсэн хууль хэдэн бүлэгтэй вэ?","6","5","7",0],
+  ["Бачим гэж ямар утгатай вэ?","Яаралтай","Удаан","Тайван",0],
+  ["Монгол бичигт мэнэхэй гэж юу вэ?","Мэлхий","Гүрвэл","Хэрэм",0],
+  ["Хүргэний хүүхэд?","Зээ","Ач","Гуч",0],
+  ["Үнэгний зулзага?","Гавар","Бэлтрэг","Унага",0],
+  ["Монголын сүүлийн хааны хатан?","Дондогдулам","Мандухай","Бөртэ",0],
+  ["Дэлхийн хэдэн хувийг ус эзэлдэг вэ?","71%","50%","85%",0],
+  ["Хүний биеийн хэдэн хувийг ус эзэлдэг вэ?","70%","40%","90%",0],
+  ["МУ-ын төв цэг аль аймагт байдаг вэ?","Өвөрхангай","Төв","Архангай",0],
+  ["Цаглавар гэж юу вэ?","Цаг тооны бичиг","Цаг агаар","Судар",0],
+  ["Маш нарийн зөөлөн ноос?","Ноолуур","Хялгас","Эсгий",0],
+  ["Шатарт хүний хэдэн дүрс байдаг вэ?","3 (ноён, хүү, бэрс)","2 (ноён, хүү)","4 дүрс",0]
+];
+
+function go(id){
+  clearTimeout(tm);clearInterval(ci);
+  ["m","q","s","r"].forEach(function(x){document.getElementById(x).classList.add("hidden")});
+  document.getElementById(id).classList.remove("hidden");
+  if(id==="q"){
+    var d=new Date(),seed=d.getFullYear()*1000+d.getMonth()*50+d.getDate();
+    dq=[];for(var i=0;i<5;i++)dq.push(qs[(seed*5+i)%qs.length]);
+    qi=0;sc=0;document.getElementById("qs").textContent="";loadQ();
+  }
+  if(id==="s"){
+    updClk();ci=setInterval(updClk,1000);
+    renderKids();
+    var wd=new Date().getDay()-1;if(wd<0||wd>4)wd=0;
