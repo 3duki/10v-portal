@@ -155,3 +155,71 @@ function go(id){
     updClk();ci=setInterval(updClk,1000);
     renderKids();
     var wd=new Date().getDay()-1;if(wd<0||wd>4)wd=0;
+    day(wd,document.querySelectorAll(".tab")[wd]);
+  }
+  if(id==="r"){rs="idle";var b=document.getElementById("tb");b.style.background="#4f46e5";b.textContent="Эхлүүлэх бол дар 👆";document.getElementById("rr").textContent="";}
+}
+function saveKids(){try{localStorage.setItem("10v_kids",JSON.stringify(kids));}catch(e){}}
+function renderKids(){
+  document.getElementById("st").textContent="👥 Бүртгүүлсэн сурагчид ("+kids.length+")";
+  if(kids.length===0){
+    document.getElementById("sg").innerHTML='<span style="font-size:12px;color:#6b7280">Одоогоор бүртгүүлсэн сурагч алга. Дээр нэрээ бичиж бүртгүүлнэ үү.</span>';
+  }else{
+    document.getElementById("sg").innerHTML=kids.map(function(k,i){
+      return'<div class="chip" onclick="delKid('+i+')" title="Устгах">'+(i+1)+'. '+k+' ✕</div>';
+    }).join("");
+  }
+}
+function addKid(){
+  var inp=document.getElementById("nm"),v=inp.value.trim();
+  if(!v)return;
+  kids.push(v);saveKids();inp.value="";renderKids();
+}
+function delKid(i){
+  kids.splice(i,1);saveKids();renderKids();
+  document.getElementById("pk").textContent="";
+}
+function rnd(){
+  if(kids.length===0){document.getElementById("pk").textContent="Эхлээд нэрээ бүртгүүлнэ үү!";return;}
+  document.getElementById("pk").textContent="🎯 "+kids[Math.floor(Math.random()*kids.length)];
+}
+function loadQ(){
+  var it=dq[qi];
+  document.getElementById("qp").textContent="Асуулт "+(qi+1)+" / 5";
+  document.getElementById("qt").textContent=it[0];
+  var box=document.getElementById("qo");box.innerHTML="";
+  [1,2,3].forEach(function(idx,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=it[idx];
+    b.onclick=function(){
+      var all=document.querySelectorAll(".opt");all.forEach(function(x){x.disabled=true});
+      if(i===it[4]){b.classList.add("ok");sc++;}else{b.classList.add("no");all[it[4]].classList.add("ok");}
+      setTimeout(function(){qi++;if(qi<5)loadQ();else{box.innerHTML="";document.getElementById("qt").textContent="Дууслаа! 🎉";document.getElementById("qs").textContent="Оноо: "+sc+" / 5";}},800);
+    };
+    box.appendChild(b);
+  });
+}
+function updClk(){
+  var n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  var st="Хичээлийн бус цаг";
+  for(var i=0;i<slots.length;i++){
+    if(hm>=slots[i][0]&&hm<=slots[i][1]){st=(i+1)+"-р цаг";break;}
+    if(i<6&&hm>slots[i][1]&&hm<slots[i+1][0]){st="5 мин завсарлагаа";break;}
+  }
+  document.getElementById("clk").textContent="🕒 "+hm+":"+String(n.getSeconds()).padStart(2,"0")+" • "+st;
+}
+function day(d,el){
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active")});
+  if(el)el.classList.add("active");
+  document.getElementById("sl").innerHTML=slots.map(function(s,i){
+    return'<div class="row"><span><b>'+(i+1)+'-р цаг</b> ('+s[0]+'-'+s[1]+')</span><span>'+sch[d][i]+'</span></div>';
+  }).join("");
+}
+function tap(){
+  var b=document.getElementById("tb"),r=document.getElementById("rr");
+  if(rs==="idle"){rs="wait";b.style.background="#ef4444";b.textContent="Хүлээгээрэй... ✋";r.textContent="";tm=setTimeout(function(){rs="go";b.style.background="#22c55e";b.textContent="ОДОО ДАР! ⚡";st0=Date.now();},Math.floor(Math.random()*2500)+1500);}
+  else if(rs==="wait"){clearTimeout(tm);rs="idle";b.style.background="#f59e0b";b.textContent="Эрт дарчихлаа! Дахин дар";}
+  else if(rs==="go"){var ms=Date.now()-st0;rs="idle";b.style.background="#4f46e5";b.textContent="Дахин тоглох 🔄";r.textContent="Хурд: "+ms+" мс! 🚀";}
+}
+</script>
+</body>
+</html>
